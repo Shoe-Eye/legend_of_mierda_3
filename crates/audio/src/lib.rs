@@ -45,7 +45,7 @@ fn stop_main_menu_music(
     main_menu_music: Res<MainMenuMusic>,
     mut audio_instances: ResMut<Assets<AudioInstance>>,
 ) {
-    if let Some(instance) = audio_instances.get_mut(&main_menu_music.0) {
+    if let Some(mut instance) = audio_instances.get_mut(&main_menu_music.0) {
         match instance.state() {
             PlaybackState::Playing { .. } => {
                 instance.stop(AudioTween::default());
@@ -60,7 +60,7 @@ fn stop_gameplay_music(
     main_menu_music: Res<GameplayMusic>,
     mut audio_instances: ResMut<Assets<AudioInstance>>,
 ) {
-    if let Some(instance) = audio_instances.get_mut(&main_menu_music.0) {
+    if let Some(mut instance) = audio_instances.get_mut(&main_menu_music.0) {
         match instance.state() {
             PlaybackState::Playing { .. } => {
                 instance.stop(AudioTween::default());

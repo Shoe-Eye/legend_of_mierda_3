@@ -4,7 +4,7 @@ use lom_dialogue::{ActiveDialogue, AdvanceDialogue, StartNPCDialogue};
 
 use crate::{
     controls::PlayerControlEvent,
-    npc::{NPC, control::NPCControlMessage},
+    npc::{control::NPCControlMessage, NPC},
     player::Player,
 };
 
@@ -49,11 +49,11 @@ pub fn handle_spawn_npc_name_label(
             parent.spawn((
                 Text2d::new(event.text.clone()),
                 TextFont {
-                    font: font_assets.pixeloid_mono.clone(),
-                    font_size: 15.0,
+                    font: font_assets.pixeloid_mono.clone().into(),
+                    font_size: FontSize::Px(15.0),
                     ..default()
                 },
-                TextLayout::new_with_justify(Justify::Center),
+                TextLayout::justify(Justify::Center),
                 TextColor(Color::WHITE),
                 Transform::from_xyz(0.0, -23.0, 10.0),
                 UINPCNameLabel,

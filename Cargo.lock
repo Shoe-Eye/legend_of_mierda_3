@@ -31,6 +31,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf203f9d3bd8f29f98833d1fbef628df18f759248a547e7e01cfbf63cda36a99"
 
 [[package]]
+name = "accesskit"
+version = "0.24.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d3b7f7f85a7e5f68090000ed7622545829afd484d210358702ae4cb97dd0c320"
+dependencies = [
+ "uuid",
+]
+
+[[package]]
 name = "accesskit_consumer"
 version = "0.22.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -48,6 +57,30 @@ checksum = "db81010a6895d8707f9072e6ce98070579b43b717193d2614014abd5cb17dd43"
 dependencies = [
  "accesskit 0.21.1",
  "hashbrown 0.15.5",
+]
+
+[[package]]
+name = "accesskit_consumer"
+version = "0.38.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5d10a236f96f87d70732e44520046785431ef01d5bcd6b041317bfadd2f88245"
+dependencies = [
+ "accesskit 0.24.1",
+ "hashbrown 0.16.1",
+]
+
+[[package]]
+name = "accesskit_ios"
+version = "0.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "750c4e9f6ce888dfe8a10c0f1b5ceb646a7854fd46579d74919219d1bb314083"
+dependencies = [
+ "accesskit 0.24.1",
+ "accesskit_consumer 0.38.0",
+ "hashbrown 0.16.1",
+ "objc2 0.5.2",
+ "objc2-foundation 0.2.2",
+ "objc2-ui-kit",
 ]
 
 [[package]]
@@ -73,6 +106,20 @@ dependencies = [
  "accesskit 0.21.1",
  "accesskit_consumer 0.31.0",
  "hashbrown 0.15.5",
+ "objc2 0.5.2",
+ "objc2-app-kit 0.2.2",
+ "objc2-foundation 0.2.2",
+]
+
+[[package]]
+name = "accesskit_macos"
+version = "0.26.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ce02dc63b43f0c9296af9ac946312a2dc8814427d7a64d2d600971dac55b6076"
+dependencies = [
+ "accesskit 0.24.1",
+ "accesskit_consumer 0.38.0",
+ "hashbrown 0.16.1",
  "objc2 0.5.2",
  "objc2-app-kit 0.2.2",
  "objc2-foundation 0.2.2",
@@ -106,6 +153,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "accesskit_windows"
+version = "0.34.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "106c2b961215864d1c2e703ee63269c25c4e80a577ffb2c1017b9c17dcdf83a1"
+dependencies = [
+ "accesskit 0.24.1",
+ "accesskit_consumer 0.38.0",
+ "hashbrown 0.16.1",
+ "static_assertions",
+ "windows 0.62.2",
+ "windows-core 0.62.2",
+]
+
+[[package]]
 name = "accesskit_winit"
 version = "0.20.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -127,6 +188,20 @@ dependencies = [
  "accesskit 0.21.1",
  "accesskit_macos 0.22.2",
  "accesskit_windows 0.29.2",
+ "raw-window-handle",
+ "winit",
+]
+
+[[package]]
+name = "accesskit_winit"
+version = "0.33.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d5b41e63a69f36d9f1f41e70464c7e5f72eee485ef26aab19f0b4f86e6c0a84c"
+dependencies = [
+ "accesskit 0.24.1",
+ "accesskit_ios",
+ "accesskit_macos 0.26.3",
+ "accesskit_windows 0.34.0",
  "raw-window-handle",
  "winit",
 ]
@@ -170,6 +245,18 @@ name = "alsa"
 version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ed7572b7ba83a31e20d1b48970ee402d2e3e0537dcfe0a3ff4d6eb7508617d43"
+dependencies = [
+ "alsa-sys",
+ "bitflags 2.11.1",
+ "cfg-if",
+ "libc",
+]
+
+[[package]]
+name = "alsa"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7c88dbbce13b232b26250e1e2e6ac18b6a891a646b8148285036ebce260ac5c3"
 dependencies = [
  "alsa-sys",
  "bitflags 2.11.1",
@@ -229,6 +316,67 @@ dependencies = [
 ]
 
 [[package]]
+name = "annotate-snippets"
+version = "0.12.18"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0258346f92c78dbc5b336b9a5b27c64447aa10643bc64e651db2edb145361564"
+dependencies = [
+ "anstyle",
+ "memchr",
+ "unicode-width 0.2.2",
+]
+
+[[package]]
+name = "anstream"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d"
+dependencies = [
+ "anstyle",
+ "anstyle-parse",
+ "anstyle-query",
+ "anstyle-wincon",
+ "colorchoice",
+ "is_terminal_polyfill",
+ "utf8parse",
+]
+
+[[package]]
+name = "anstyle"
+version = "1.0.14"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
+
+[[package]]
+name = "anstyle-parse"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e"
+dependencies = [
+ "utf8parse",
+]
+
+[[package]]
+name = "anstyle-query"
+version = "1.1.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
+dependencies = [
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "anstyle-wincon"
+version = "3.0.11"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
+dependencies = [
+ "anstyle",
+ "once_cell_polyfill",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
 name = "anyhow"
 version = "1.0.102"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -260,6 +408,7 @@ dependencies = [
  "parking_lot",
  "percent-encoding",
  "windows-sys 0.59.0",
+ "wl-clipboard-rs",
  "x11rb",
 ]
 
@@ -428,6 +577,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "async_shared"
+version = "0.2.0"
+source = "git+https://github.com/mintlu8/bevy_defer.git?rev=07adf9d#07adf9d44e18894b1180b8a0d5df79a62a2c3ce8"
+dependencies = [
+ "event-listener 5.4.1",
+ "futures-core",
+ "futures-util",
+]
+
+[[package]]
 name = "atomic-arena"
 version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -471,13 +630,28 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
 
 [[package]]
+name = "base64"
+version = "0.23.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
+
+[[package]]
 name = "bevy"
 version = "0.18.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1fd310426290cec560221f9750c2f4484be4a8eeea7de3483c423329b465c40e"
 dependencies = [
  "bevy_dylib",
- "bevy_internal",
+ "bevy_internal 0.18.1",
+]
+
+[[package]]
+name = "bevy"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "78a6c6136c38a50f3d20069adb99064636afcb109cbdf27a00a8c1742f5d630c"
+dependencies = [
+ "bevy_internal 0.20.1",
 ]
 
 [[package]]
@@ -489,22 +663,22 @@ dependencies = [
  "bevy-inspector-egui-derive",
  "bevy_app 0.18.1",
  "bevy_asset 0.18.1",
- "bevy_camera",
+ "bevy_camera 0.18.1",
  "bevy_color 0.18.1",
  "bevy_core_pipeline 0.18.1",
  "bevy_ecs 0.18.1",
  "bevy_egui",
- "bevy_gizmos",
- "bevy_image",
- "bevy_light",
+ "bevy_gizmos 0.18.1",
+ "bevy_image 0.18.1",
+ "bevy_light 0.18.1",
  "bevy_log 0.18.1",
  "bevy_math 0.18.1",
- "bevy_mesh",
- "bevy_pbr",
- "bevy_platform",
+ "bevy_mesh 0.18.1",
+ "bevy_pbr 0.18.1",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_render 0.18.1",
- "bevy_state",
+ "bevy_state 0.18.1",
  "bevy_time 0.18.1",
  "bevy_utils 0.18.1",
  "bevy_window 0.18.1",
@@ -535,7 +709,7 @@ name = "bevy-scene-hook"
 version = "14.0.0"
 source = "git+https://github.com/stillonearth/bevy-scene-hook.git?rev=663cab4#663cab4f8fe52066bdffe5374968ce7c3bed5f2f"
 dependencies = [
- "bevy",
+ "bevy 0.18.1",
 ]
 
 [[package]]
@@ -564,10 +738,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "bevy_a11y"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "754be3c143b35aa669588e254a25ec22c7d2c52c0cf3922e8b9aac7805571c8b"
+dependencies = [
+ "accesskit 0.24.1",
+ "bevy_app 0.20.1",
+ "bevy_derive 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_reflect 0.20.1",
+]
+
+[[package]]
 name = "bevy_android"
 version = "0.18.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a8c58de772ac1148884112e8a456c4f127a94b95a0e42ab5b160b7a11895a241"
+dependencies = [
+ "android-activity",
+]
+
+[[package]]
+name = "bevy_android"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e06593a351f0220be555b4a2e2c4a8ff9173756791f245613fffb6b7904fae57"
 dependencies = [
  "android-activity",
 ]
@@ -578,19 +774,54 @@ version = "0.18.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "be5bf5b285f0d3fab983b4505e62e195e06930a29007ffc95bdabde834e163a2"
 dependencies = [
- "bevy_animation_macros",
+ "bevy_animation_macros 0.18.1",
  "bevy_app 0.18.1",
  "bevy_asset 0.18.1",
  "bevy_color 0.18.1",
  "bevy_derive 0.18.1",
  "bevy_ecs 0.18.1",
  "bevy_math 0.18.1",
- "bevy_mesh",
- "bevy_platform",
+ "bevy_mesh 0.18.1",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_time 0.18.1",
  "bevy_transform 0.18.1",
  "bevy_utils 0.18.1",
+ "blake3",
+ "derive_more 2.1.1",
+ "downcast-rs 2.0.2",
+ "either",
+ "petgraph 0.8.3",
+ "ron 0.12.1",
+ "serde",
+ "smallvec",
+ "thiserror 2.0.18",
+ "thread_local",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "bevy_animation"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "eeb07a161a4667469dbd515fccfe89cc5be15f0a6650fa8764179e41b460e0c0"
+dependencies = [
+ "bevy_animation_macros 0.20.1",
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_color 0.20.1",
+ "bevy_curve",
+ "bevy_derive 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_math 0.20.1",
+ "bevy_mesh 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_time 0.20.1",
+ "bevy_transform 0.20.1",
+ "bevy_utils 0.20.1",
+ "bitvec",
  "blake3",
  "derive_more 2.1.1",
  "downcast-rs 2.0.2",
@@ -617,6 +848,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "bevy_animation_macros"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f227e40a03bff5f480feb03f571638272a859d4905fb0b7c0477f4bf4b5a95a6"
+dependencies = [
+ "bevy_macro_utils 0.20.1",
+ "quote",
+ "syn 2.0.117",
+]
+
+[[package]]
 name = "bevy_anti_alias"
 version = "0.18.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -624,17 +866,40 @@ checksum = "726cc494eb7d6a84ce6291c23636fd451fa4846604dc059fa93febca4e60a928"
 dependencies = [
  "bevy_app 0.18.1",
  "bevy_asset 0.18.1",
- "bevy_camera",
+ "bevy_camera 0.18.1",
  "bevy_core_pipeline 0.18.1",
  "bevy_derive 0.18.1",
  "bevy_diagnostic 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_image",
+ "bevy_image 0.18.1",
  "bevy_math 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_render 0.18.1",
- "bevy_shader",
+ "bevy_shader 0.18.1",
  "bevy_utils 0.18.1",
+ "tracing",
+]
+
+[[package]]
+name = "bevy_anti_alias"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "46de632f23bf64b033fdd6b34a64eac37c039fcd8e424b6f56e3d877a8600ed7"
+dependencies = [
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_camera 0.20.1",
+ "bevy_core_pipeline 0.20.1",
+ "bevy_derive 0.20.1",
+ "bevy_diagnostic 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_extract",
+ "bevy_image 0.20.1",
+ "bevy_math 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_render 0.20.1",
+ "bevy_shader 0.20.1",
+ "bevy_utils 0.20.1",
  "tracing",
 ]
 
@@ -664,7 +929,7 @@ checksum = "def9f41aa5bf9b9dec8beda307a332798609cffb9d44f71005e0cfb45164f2f6"
 dependencies = [
  "bevy_derive 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_platform",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_tasks 0.18.1",
  "bevy_utils 0.18.1",
@@ -674,7 +939,29 @@ dependencies = [
  "downcast-rs 2.0.2",
  "log",
  "thiserror 2.0.18",
- "variadics_please",
+ "variadics_please 1.1.0",
+ "wasm-bindgen",
+ "web-sys",
+]
+
+[[package]]
+name = "bevy_app"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2549c23ffdf3d3a49483c6716a3502b386f1f9fa523435630b733a77fa414e4f"
+dependencies = [
+ "bevy_derive 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_tasks 0.20.1",
+ "bevy_utils 0.20.1",
+ "console_error_panic_hook",
+ "ctrlc",
+ "downcast-rs 2.0.2",
+ "log",
+ "thiserror 2.0.18",
+ "variadics_please 2.0.0",
  "wasm-bindgen",
  "web-sys",
 ]
@@ -723,15 +1010,58 @@ dependencies = [
  "async-io",
  "async-lock",
  "atomicow",
- "bevy_android",
+ "bevy_android 0.18.1",
  "bevy_app 0.18.1",
  "bevy_asset_macros 0.18.1",
  "bevy_diagnostic 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_platform",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_tasks 0.18.1",
  "bevy_utils 0.18.1",
+ "bitflags 2.11.1",
+ "blake3",
+ "crossbeam-channel",
+ "derive_more 2.1.1",
+ "disqualified",
+ "downcast-rs 2.0.2",
+ "either",
+ "futures-io",
+ "futures-lite",
+ "futures-util",
+ "js-sys",
+ "ron 0.12.1",
+ "serde",
+ "stackfuture",
+ "thiserror 2.0.18",
+ "tracing",
+ "uuid",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+]
+
+[[package]]
+name = "bevy_asset"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f76f4e872ab1723c69dc069a9da605b1d07caeb64992a1e7a0d79ec09d1d8450"
+dependencies = [
+ "async-broadcast 0.7.2",
+ "async-channel",
+ "async-fs",
+ "async-io",
+ "async-lock",
+ "atomicow",
+ "bevy_android 0.20.1",
+ "bevy_app 0.20.1",
+ "bevy_asset_macros 0.20.1",
+ "bevy_diagnostic 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_tasks 0.20.1",
+ "bevy_utils 0.20.1",
  "bitflags 2.11.1",
  "blake3",
  "crossbeam-channel",
@@ -763,14 +1093,32 @@ dependencies = [
  "anyhow",
  "bevy_app 0.18.1",
  "bevy_asset 0.18.1",
- "bevy_asset_loader_derive",
+ "bevy_asset_loader_derive 0.26.0",
  "bevy_ecs 0.18.1",
  "bevy_log 0.18.1",
- "bevy_platform",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
- "bevy_state",
+ "bevy_state 0.18.1",
  "bevy_utils 0.18.1",
  "path-slash",
+]
+
+[[package]]
+name = "bevy_asset_loader"
+version = "0.28.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "93ef3bd794ad3e3df74006f0b8b95222d706695239ab52af117907e94e30fec8"
+dependencies = [
+ "anyhow",
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_asset_loader_derive 0.28.1",
+ "bevy_ecs 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_state 0.20.1",
+ "path-slash",
+ "tracing",
 ]
 
 [[package]]
@@ -778,6 +1126,17 @@ name = "bevy_asset_loader_derive"
 version = "0.26.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "12358b7aa33a70b4b49b4e78b7a084546ab7805fb17e4a23e788270244da604d"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.117",
+]
+
+[[package]]
+name = "bevy_asset_loader_derive"
+version = "0.28.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3a347748f6101d0bede71e82d4b01605eb14c9ac10fbf8958dd680ad0e33f4cb"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -809,6 +1168,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "bevy_asset_macros"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8b986dd0378a4ab84ec0acdd0660c79c5fe8db5eaec6161227e77d0a81d051f7"
+dependencies = [
+ "bevy_macro_utils 0.20.1",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.117",
+]
+
+[[package]]
 name = "bevy_audio"
 version = "0.18.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -821,8 +1192,24 @@ dependencies = [
  "bevy_reflect 0.18.1",
  "bevy_transform 0.18.1",
  "coreaudio-sys",
- "cpal",
- "rodio",
+ "cpal 0.15.3",
+ "rodio 0.20.1",
+ "tracing",
+]
+
+[[package]]
+name = "bevy_audio"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "68c5094f06cce47a4134513d6368c0d6b8c2482b61a0255e51fc955fa434ddfc"
+dependencies = [
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_math 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_transform 0.20.1",
+ "rodio 0.22.2",
  "tracing",
 ]
 
@@ -837,9 +1224,9 @@ dependencies = [
  "bevy_color 0.18.1",
  "bevy_derive 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_image",
+ "bevy_image 0.18.1",
  "bevy_math 0.18.1",
- "bevy_mesh",
+ "bevy_mesh 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_transform 0.18.1",
  "bevy_utils 0.18.1",
@@ -853,13 +1240,40 @@ dependencies = [
 ]
 
 [[package]]
+name = "bevy_camera"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bf4437e702d23468c52a80b5dab68409b41aad7e4973c09e15b2388530704704"
+dependencies = [
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_color 0.20.1",
+ "bevy_derive 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_image 0.20.1",
+ "bevy_math 0.20.1",
+ "bevy_mesh 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_shape",
+ "bevy_transform 0.20.1",
+ "bevy_utils 0.20.1",
+ "bevy_window 0.20.1",
+ "derive_more 2.1.1",
+ "downcast-rs 2.0.2",
+ "serde",
+ "smallvec",
+ "thiserror 2.0.18",
+ "wgpu-types 30.0.1",
+]
+
+[[package]]
 name = "bevy_camera_controller"
 version = "0.18.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1f64d812cc9b31d01726ca089843b2491b4b9a11a3e09f7a0d484413a45c2f3b"
 dependencies = [
  "bevy_app 0.18.1",
- "bevy_camera",
+ "bevy_camera 0.18.1",
  "bevy_ecs 0.18.1",
  "bevy_input 0.18.1",
  "bevy_log 0.18.1",
@@ -867,6 +1281,22 @@ dependencies = [
  "bevy_time 0.18.1",
  "bevy_transform 0.18.1",
  "bevy_window 0.18.1",
+]
+
+[[package]]
+name = "bevy_clipboard"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1d7460fdf16fd93c8c8d701969c0599a9a4090aa27cf4abf954b16c3e0dfe563"
+dependencies = [
+ "arboard",
+ "bevy_app 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_log 0.20.1",
+ "bevy_platform 0.20.1",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
 ]
 
 [[package]]
@@ -898,6 +1328,23 @@ dependencies = [
  "serde",
  "thiserror 2.0.18",
  "wgpu-types 27.0.1",
+]
+
+[[package]]
+name = "bevy_color"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "97928389ed7833ae0f12109a217da51b52a6a00e18b5a77f2eaca1b331ab7830"
+dependencies = [
+ "bevy_curve",
+ "bevy_math 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bytemuck",
+ "derive_more 2.1.1",
+ "encase 0.12.0",
+ "serde",
+ "thiserror 2.0.18",
+ "wgpu-types 30.0.1",
 ]
 
 [[package]]
@@ -947,17 +1394,17 @@ checksum = "4d0810e85c2436e50c67448d48a83bf0bb1b5849899619ae2c7ea817221e9172"
 dependencies = [
  "bevy_app 0.18.1",
  "bevy_asset 0.18.1",
- "bevy_camera",
+ "bevy_camera 0.18.1",
  "bevy_color 0.18.1",
  "bevy_derive 0.18.1",
  "bevy_diagnostic 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_image",
+ "bevy_image 0.18.1",
  "bevy_math 0.18.1",
- "bevy_platform",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_render 0.18.1",
- "bevy_shader",
+ "bevy_shader 0.18.1",
  "bevy_transform 0.18.1",
  "bevy_utils 0.18.1",
  "bevy_window 0.18.1",
@@ -970,6 +1417,51 @@ dependencies = [
 ]
 
 [[package]]
+name = "bevy_core_pipeline"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2463cf477b683bfe8567c43142295d00ed980f8e2a293c0a69e2f9e10e9c0aaf"
+dependencies = [
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_camera 0.20.1",
+ "bevy_color 0.20.1",
+ "bevy_derive 0.20.1",
+ "bevy_diagnostic 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_extract",
+ "bevy_image 0.20.1",
+ "bevy_light 0.20.1",
+ "bevy_log 0.20.1",
+ "bevy_math 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_render 0.20.1",
+ "bevy_shader 0.20.1",
+ "bevy_transform 0.20.1",
+ "bevy_utils 0.20.1",
+ "bevy_window 0.20.1",
+ "bitflags 2.11.1",
+ "indexmap",
+ "nonmax",
+]
+
+[[package]]
+name = "bevy_curve"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8d9f08cbe2876a34d0ad0534a5b18c4c77da2dafc1cefd744ece45c79e029196"
+dependencies = [
+ "approx",
+ "bevy_math 0.20.1",
+ "bevy_reflect 0.20.1",
+ "itertools 0.14.0",
+ "serde",
+ "thiserror 2.0.18",
+ "variadics_please 2.0.0",
+]
+
+[[package]]
 name = "bevy_defer"
 version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -977,9 +1469,29 @@ checksum = "526555da94cee4309537a60d407e95c2a0ea9514b001c9766dc871a5ce0de292"
 dependencies = [
  "async-executor",
  "async-oneshot",
- "async_shared",
- "bevy",
- "bevy_defer_derive",
+ "async_shared 0.2.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "bevy 0.18.1",
+ "bevy_defer_derive 0.3.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "event-listener 5.4.1",
+ "futures",
+ "pretty-type-name",
+ "ref-cast",
+ "rustc-hash 2.1.2",
+ "scoped-tls-hkt",
+ "thiserror 1.0.69",
+ "ty_map_gen",
+]
+
+[[package]]
+name = "bevy_defer"
+version = "0.20.0"
+source = "git+https://github.com/mintlu8/bevy_defer.git?rev=07adf9d#07adf9d44e18894b1180b8a0d5df79a62a2c3ce8"
+dependencies = [
+ "async-executor",
+ "async-oneshot",
+ "async_shared 0.2.0 (git+https://github.com/mintlu8/bevy_defer.git?rev=07adf9d)",
+ "bevy 0.20.1",
+ "bevy_defer_derive 0.3.0 (git+https://github.com/mintlu8/bevy_defer.git?rev=07adf9d)",
  "event-listener 5.4.1",
  "futures",
  "pretty-type-name",
@@ -995,6 +1507,18 @@ name = "bevy_defer_derive"
 version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "24d6949450b3fd341211841a715c156342864fc01ea4747b5688b151702c4e89"
+dependencies = [
+ "proc-macro-crate",
+ "proc-macro-error",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.117",
+]
+
+[[package]]
+name = "bevy_defer_derive"
+version = "0.3.0"
+source = "git+https://github.com/mintlu8/bevy_defer.git?rev=07adf9d#07adf9d44e18894b1180b8a0d5df79a62a2c3ce8"
 dependencies = [
  "proc-macro-crate",
  "proc-macro-error",
@@ -1026,6 +1550,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "bevy_derive"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b7be8813fd429ff1237bcc5391d1abf4e88ca360302217125d76a1c3cb131b18"
+dependencies = [
+ "bevy_macro_utils 0.20.1",
+ "quote",
+ "syn 2.0.117",
+]
+
+[[package]]
 name = "bevy_dev_tools"
 version = "0.18.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1033,24 +1568,62 @@ checksum = "a4f1464a3f5ef5c23d917987714ee89881f9f791e9ff97ecf6600ee846b9569e"
 dependencies = [
  "bevy_app 0.18.1",
  "bevy_asset 0.18.1",
- "bevy_camera",
+ "bevy_camera 0.18.1",
  "bevy_color 0.18.1",
  "bevy_diagnostic 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_image",
+ "bevy_image 0.18.1",
  "bevy_input 0.18.1",
  "bevy_math 0.18.1",
- "bevy_picking",
+ "bevy_picking 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_render 0.18.1",
- "bevy_shader",
- "bevy_state",
- "bevy_text",
+ "bevy_shader 0.18.1",
+ "bevy_state 0.18.1",
+ "bevy_text 0.18.1",
  "bevy_time 0.18.1",
  "bevy_transform 0.18.1",
- "bevy_ui",
- "bevy_ui_render",
+ "bevy_ui 0.18.1",
+ "bevy_ui_render 0.18.1",
  "bevy_window 0.18.1",
+ "tracing",
+]
+
+[[package]]
+name = "bevy_dev_tools"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "843a46150d716e44058a56011cc9844ba08e825b5d4f324ee2a0c2f8ec6ab59b"
+dependencies = [
+ "bevy_animation 0.20.1",
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_audio 0.20.1",
+ "bevy_camera 0.20.1",
+ "bevy_color 0.20.1",
+ "bevy_diagnostic 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_extract",
+ "bevy_image 0.20.1",
+ "bevy_input 0.20.1",
+ "bevy_light 0.20.1",
+ "bevy_log 0.20.1",
+ "bevy_math 0.20.1",
+ "bevy_mesh 0.20.1",
+ "bevy_picking 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_render 0.20.1",
+ "bevy_shader 0.20.1",
+ "bevy_sprite 0.20.1",
+ "bevy_state 0.20.1",
+ "bevy_text 0.20.1",
+ "bevy_time 0.20.1",
+ "bevy_transform 0.20.1",
+ "bevy_ui 0.20.1",
+ "bevy_ui_widgets 0.20.1",
+ "bevy_window 0.20.1",
+ "bevy_world_serialization",
  "tracing",
 ]
 
@@ -1078,13 +1651,31 @@ dependencies = [
  "atomic-waker",
  "bevy_app 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_platform",
+ "bevy_platform 0.18.1",
  "bevy_tasks 0.18.1",
  "bevy_time 0.18.1",
  "const-fnv1a-hash",
  "log",
  "serde",
- "sysinfo",
+ "sysinfo 0.37.2",
+]
+
+[[package]]
+name = "bevy_diagnostic"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f3a243742d6d3ad9d4ae889b67b307f38a86179b46fadb3acabbdf8bf5d15535"
+dependencies = [
+ "atomic-waker",
+ "bevy_app 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_tasks 0.20.1",
+ "bevy_time 0.20.1",
+ "const-fnv1a-hash",
+ "log",
+ "serde",
+ "sysinfo 0.39.6",
 ]
 
 [[package]]
@@ -1093,7 +1684,7 @@ version = "0.18.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f142f72bbbc1a61338bf6da5dc7cf6dcf223683b9d53bcd635ebff4bfeb5308f"
 dependencies = [
- "bevy_internal",
+ "bevy_internal 0.18.1",
 ]
 
 [[package]]
@@ -1124,7 +1715,7 @@ checksum = "c9cf7a3ee41342dd7b5a5d82e200d0e8efb933169247fce853b4ad633d51e87d"
 dependencies = [
  "arrayvec",
  "bevy_ecs_macros 0.18.1",
- "bevy_platform",
+ "bevy_platform 0.18.1",
  "bevy_ptr 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_tasks 0.18.1",
@@ -1141,7 +1732,35 @@ dependencies = [
  "slotmap",
  "smallvec",
  "thiserror 2.0.18",
- "variadics_please",
+ "variadics_please 1.1.0",
+]
+
+[[package]]
+name = "bevy_ecs"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9c546460b4e5dbe72a5e8fce733e9306f747d9a74fd0cd67842ee10831d09aa3"
+dependencies = [
+ "arrayvec",
+ "bevy_ecs_macros 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_ptr 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_tasks 0.20.1",
+ "bevy_utils 0.20.1",
+ "bitflags 2.11.1",
+ "bumpalo",
+ "concurrent-queue",
+ "derive_more 2.1.1",
+ "fixedbitset 0.5.7",
+ "indexmap",
+ "log",
+ "nonmax",
+ "serde",
+ "slotmap",
+ "smallvec",
+ "thiserror 2.0.18",
+ "variadics_please 2.0.0",
 ]
 
 [[package]]
@@ -1150,9 +1769,9 @@ version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "28966348bfa50bf92855ba2ce0cf1e82f73e68671c3a64f07a7a85d5c7a122a5"
 dependencies = [
- "bevy",
- "bevy_ecs_ldtk_macros",
- "bevy_ecs_tilemap",
+ "bevy 0.18.1",
+ "bevy_ecs_ldtk_macros 0.14.0",
+ "bevy_ecs_tilemap 0.18.1",
  "derive-getters",
  "derive_more 0.99.20",
  "paste",
@@ -1163,11 +1782,52 @@ dependencies = [
 ]
 
 [[package]]
+name = "bevy_ecs_ldtk"
+version = "0.16.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e374e00817bc5eb59aacac76a3ed88ff464046f4e55c62a2edca9df5b9a5fbac"
+dependencies = [
+ "bevy 0.20.1",
+ "bevy_ecs_ldtk_macros 0.16.0",
+ "bevy_ecs_tilemap 0.20.0",
+ "derive-getters",
+ "derive_more 2.1.1",
+ "paste",
+ "regex",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.18",
+]
+
+[[package]]
 name = "bevy_ecs_ldtk_macros"
 version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4947ce6e60c3854a60f74dc1b03b958517d7b772e57dc1a54a65ee9e117738a1"
 dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.117",
+]
+
+[[package]]
+name = "bevy_ecs_ldtk_macros"
+version = "0.16.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "69f5d5d12ca7cd419280d03afc0d141a2720a4c2c86c46a870ee841a9513aaac"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.117",
+]
+
+[[package]]
+name = "bevy_ecs_macro_logic"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "eb57340122cc39ac36b9ed9c98745c3739dd88c5c89b117c9faf2828978b13f5"
+dependencies = [
+ "bevy_macro_utils 0.20.1",
  "proc-macro2",
  "quote",
  "syn 2.0.117",
@@ -1198,12 +1858,35 @@ dependencies = [
 ]
 
 [[package]]
+name = "bevy_ecs_macros"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2e50a452e8705504c04f80d359be23bcae829053ef58fdd17572d509a1f460b8"
+dependencies = [
+ "bevy_ecs_macro_logic",
+ "bevy_macro_utils 0.20.1",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.117",
+]
+
+[[package]]
 name = "bevy_ecs_tilemap"
 version = "0.18.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf44b72e1afeeab26cd6aed273b84cef5ae93a4410170ea5b0bc18fa1fffdb67"
 dependencies = [
- "bevy",
+ "bevy 0.18.1",
+ "log",
+]
+
+[[package]]
+name = "bevy_ecs_tilemap"
+version = "0.20.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fe378ed0c15f25301581be657291ba007cdda75d01616b9522a8addddf2cb175"
+dependencies = [
+ "bevy 0.20.1",
  "log",
 ]
 
@@ -1216,20 +1899,20 @@ dependencies = [
  "arboard",
  "bevy_app 0.18.1",
  "bevy_asset 0.18.1",
- "bevy_camera",
+ "bevy_camera 0.18.1",
  "bevy_color 0.18.1",
  "bevy_core_pipeline 0.18.1",
  "bevy_derive 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_image",
+ "bevy_image 0.18.1",
  "bevy_input 0.18.1",
  "bevy_log 0.18.1",
  "bevy_math 0.18.1",
- "bevy_mesh",
- "bevy_platform",
+ "bevy_mesh 0.18.1",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_render 0.18.1",
- "bevy_shader",
+ "bevy_shader 0.18.1",
  "bevy_time 0.18.1",
  "bevy_transform 0.18.1",
  "bevy_utils 0.18.1",
@@ -1272,6 +1955,46 @@ dependencies = [
 ]
 
 [[package]]
+name = "bevy_encase_derive"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6d462345921b71e0a046fd768dd7df65ecacbe6567d12d5ab014eb533e839453"
+dependencies = [
+ "bevy_macro_utils 0.20.1",
+ "encase_derive_impl 0.12.0",
+]
+
+[[package]]
+name = "bevy_extract"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7604e37423fe486a71096fb5c75d7efc80c017dc18b00a12501a8723de0f9e27"
+dependencies = [
+ "bevy_app 0.20.1",
+ "bevy_camera 0.20.1",
+ "bevy_derive 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_extract_macros",
+ "bevy_log 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_time 0.20.1",
+ "bevy_utils 0.20.1",
+]
+
+[[package]]
+name = "bevy_extract_macros"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ef4fbaf5b7b1dfe68626a12d44bb076cadbf1e15903bac4d71890333f1b03ed9"
+dependencies = [
+ "bevy_macro_utils 0.20.1",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.117",
+]
+
+[[package]]
 name = "bevy_feathers"
 version = "0.18.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1281,23 +2004,55 @@ dependencies = [
  "bevy_a11y 0.18.1",
  "bevy_app 0.18.1",
  "bevy_asset 0.18.1",
- "bevy_camera",
+ "bevy_camera 0.18.1",
  "bevy_color 0.18.1",
  "bevy_derive 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_input_focus",
+ "bevy_input_focus 0.18.1",
  "bevy_log 0.18.1",
  "bevy_math 0.18.1",
- "bevy_picking",
- "bevy_platform",
+ "bevy_picking 0.18.1",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_render 0.18.1",
- "bevy_shader",
- "bevy_text",
- "bevy_ui",
- "bevy_ui_render",
- "bevy_ui_widgets",
+ "bevy_shader 0.18.1",
+ "bevy_text 0.18.1",
+ "bevy_ui 0.18.1",
+ "bevy_ui_render 0.18.1",
+ "bevy_ui_widgets 0.18.1",
  "bevy_window 0.18.1",
+ "smol_str",
+]
+
+[[package]]
+name = "bevy_feathers"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "17d0409c14ba21a6c188ae87fe3609f71670bd323dc63b9725a0acf4cbbe2150"
+dependencies = [
+ "accesskit 0.24.1",
+ "bevy_a11y 0.20.1",
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_camera 0.20.1",
+ "bevy_color 0.20.1",
+ "bevy_derive 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_input 0.20.1",
+ "bevy_input_focus 0.20.1",
+ "bevy_log 0.20.1",
+ "bevy_math 0.20.1",
+ "bevy_picking 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_render 0.20.1",
+ "bevy_scene 0.20.1",
+ "bevy_shader 0.20.1",
+ "bevy_text 0.20.1",
+ "bevy_ui 0.20.1",
+ "bevy_ui_render 0.20.1",
+ "bevy_ui_widgets 0.20.1",
+ "bevy_window 0.20.1",
  "smol_str",
 ]
 
@@ -1310,8 +2065,24 @@ dependencies = [
  "bevy_app 0.18.1",
  "bevy_ecs 0.18.1",
  "bevy_input 0.18.1",
- "bevy_platform",
+ "bevy_platform 0.18.1",
  "bevy_time 0.18.1",
+ "gilrs",
+ "thiserror 2.0.18",
+ "tracing",
+]
+
+[[package]]
+name = "bevy_gilrs"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6fcc42bbec71537adcd29e2f863a820cc123385427f2987eb84d5f129d61d2f9"
+dependencies = [
+ "bevy_app 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_input 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_time 0.20.1",
  "gilrs",
  "thiserror 2.0.18",
  "tracing",
@@ -1325,16 +2096,41 @@ checksum = "6aaff0dd5f405c83d290c5cd591835f1ae8009894947ab19dadcb323062bd7e7"
 dependencies = [
  "bevy_app 0.18.1",
  "bevy_asset 0.18.1",
- "bevy_camera",
+ "bevy_camera 0.18.1",
  "bevy_color 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_gizmos_macros",
- "bevy_light",
+ "bevy_gizmos_macros 0.18.1",
+ "bevy_light 0.18.1",
  "bevy_math 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_time 0.18.1",
  "bevy_transform 0.18.1",
  "bevy_utils 0.18.1",
+]
+
+[[package]]
+name = "bevy_gizmos"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "90984fdfe73dcb1c8233f1ac91c6719b146910fe60c737e297e88fbce845ceca"
+dependencies = [
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_camera 0.20.1",
+ "bevy_color 0.20.1",
+ "bevy_curve",
+ "bevy_ecs 0.20.1",
+ "bevy_gizmos_macros 0.20.1",
+ "bevy_input 0.20.1",
+ "bevy_log 0.20.1",
+ "bevy_math 0.20.1",
+ "bevy_mesh 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_shape",
+ "bevy_time 0.20.1",
+ "bevy_transform 0.20.1",
+ "bevy_utils 0.20.1",
+ "bevy_window 0.20.1",
 ]
 
 [[package]]
@@ -1349,6 +2145,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "bevy_gizmos_macros"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c4345aa000f2482d7d970200cbe835031d243b9835f7a6ee3a63bf2d17e4cee2"
+dependencies = [
+ "bevy_macro_utils 0.20.1",
+ "quote",
+ "syn 2.0.117",
+]
+
+[[package]]
 name = "bevy_gizmos_render"
 version = "0.18.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1356,19 +2163,50 @@ checksum = "4a8d18c089102de4c5e9326023ad96ba618a6961029f8102a33640b966883237"
 dependencies = [
  "bevy_app 0.18.1",
  "bevy_asset 0.18.1",
- "bevy_camera",
+ "bevy_camera 0.18.1",
  "bevy_core_pipeline 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_gizmos",
- "bevy_image",
+ "bevy_gizmos 0.18.1",
+ "bevy_image 0.18.1",
  "bevy_math 0.18.1",
- "bevy_mesh",
- "bevy_pbr",
+ "bevy_mesh 0.18.1",
+ "bevy_pbr 0.18.1",
  "bevy_render 0.18.1",
- "bevy_shader",
- "bevy_sprite_render",
+ "bevy_shader 0.18.1",
+ "bevy_sprite_render 0.18.1",
  "bevy_transform 0.18.1",
  "bevy_utils 0.18.1",
+ "bytemuck",
+ "tracing",
+]
+
+[[package]]
+name = "bevy_gizmos_render"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "649269092becec990815880186214b007212479e124ee1e3456e0c10a6e64f4d"
+dependencies = [
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_camera 0.20.1",
+ "bevy_color 0.20.1",
+ "bevy_core_pipeline 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_extract",
+ "bevy_gizmos 0.20.1",
+ "bevy_image 0.20.1",
+ "bevy_log 0.20.1",
+ "bevy_material",
+ "bevy_math 0.20.1",
+ "bevy_mesh 0.20.1",
+ "bevy_pbr 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_render 0.20.1",
+ "bevy_shader 0.20.1",
+ "bevy_shape",
+ "bevy_sprite_render 0.20.1",
+ "bevy_transform 0.20.1",
+ "bevy_utils 0.20.1",
  "bytemuck",
  "tracing",
 ]
@@ -1381,21 +2219,21 @@ checksum = "5f37fb52655d0439656ca0a1db027d46926e463c81d893d4b1639668e5d7f1c1"
 dependencies = [
  "async-lock",
  "base64 0.22.1",
- "bevy_animation",
+ "bevy_animation 0.18.1",
  "bevy_app 0.18.1",
  "bevy_asset 0.18.1",
- "bevy_camera",
+ "bevy_camera 0.18.1",
  "bevy_color 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_image",
- "bevy_light",
+ "bevy_image 0.18.1",
+ "bevy_light 0.18.1",
  "bevy_math 0.18.1",
- "bevy_mesh",
- "bevy_pbr",
- "bevy_platform",
+ "bevy_mesh 0.18.1",
+ "bevy_pbr 0.18.1",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_render 0.18.1",
- "bevy_scene",
+ "bevy_scene 0.18.1",
  "bevy_tasks 0.18.1",
  "bevy_transform 0.18.1",
  "fixedbitset 0.5.7",
@@ -1407,6 +2245,43 @@ dependencies = [
  "smallvec",
  "thiserror 2.0.18",
  "tracing",
+]
+
+[[package]]
+name = "bevy_gltf"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "704ec362cc84b5e55e894cbf7500926728ae78aa465da576586185b2f1dce76e"
+dependencies = [
+ "async-lock",
+ "base64 0.23.1",
+ "bevy_animation 0.20.1",
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_camera 0.20.1",
+ "bevy_color 0.20.1",
+ "bevy_curve",
+ "bevy_ecs 0.20.1",
+ "bevy_image 0.20.1",
+ "bevy_light 0.20.1",
+ "bevy_material",
+ "bevy_math 0.20.1",
+ "bevy_mesh 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_tasks 0.20.1",
+ "bevy_transform 0.20.1",
+ "bevy_world_serialization",
+ "fixedbitset 0.5.7",
+ "gltf",
+ "itertools 0.14.0",
+ "percent-encoding",
+ "serde",
+ "serde_json",
+ "smallvec",
+ "thiserror 2.0.18",
+ "tracing",
+ "wgpu-types 30.0.1",
 ]
 
 [[package]]
@@ -1434,22 +2309,51 @@ dependencies = [
  "bevy_color 0.18.1",
  "bevy_ecs 0.18.1",
  "bevy_math 0.18.1",
- "bevy_platform",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_utils 0.18.1",
  "bitflags 2.11.1",
  "bytemuck",
  "futures-lite",
- "guillotiere",
+ "guillotiere 0.6.2",
  "half",
  "image",
- "ktx2",
+ "ktx2 0.4.0",
  "rectangle-pack",
- "ruzstd",
+ "ruzstd 0.8.2",
  "serde",
  "thiserror 2.0.18",
  "tracing",
  "wgpu-types 27.0.1",
+]
+
+[[package]]
+name = "bevy_image"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d4146fc2cb8bb75fa3a8352b5298377801dc6ab48f755539b59d5b2619599618"
+dependencies = [
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_color 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_math 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_utils 0.20.1",
+ "bitflags 2.11.1",
+ "bytemuck",
+ "futures-lite",
+ "guillotiere 0.7.0",
+ "half",
+ "image",
+ "ktx2 0.5.0",
+ "rectangle-pack",
+ "ruzstd 0.9.1",
+ "serde",
+ "thiserror 2.0.18",
+ "tracing",
+ "wgpu-types 30.0.1",
 ]
 
 [[package]]
@@ -1476,8 +2380,25 @@ dependencies = [
  "bevy_app 0.18.1",
  "bevy_ecs 0.18.1",
  "bevy_math 0.18.1",
- "bevy_platform",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
+ "derive_more 2.1.1",
+ "log",
+ "smol_str",
+ "thiserror 2.0.18",
+]
+
+[[package]]
+name = "bevy_input"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b591d831373904c0d9dfc1dcd3083148d5a9bc7d3d54e26ec6686009c6568f0e"
+dependencies = [
+ "bevy_app 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_math 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
  "derive_more 2.1.1",
  "log",
  "smol_str",
@@ -1494,9 +2415,27 @@ dependencies = [
  "bevy_ecs 0.18.1",
  "bevy_input 0.18.1",
  "bevy_math 0.18.1",
- "bevy_picking",
+ "bevy_picking 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_window 0.18.1",
+ "log",
+ "thiserror 2.0.18",
+]
+
+[[package]]
+name = "bevy_input_focus"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "41559b51a220a521386610015512b5ac180ac42346e997e191a5c917544c7724"
+dependencies = [
+ "bevy_app 0.20.1",
+ "bevy_camera 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_input 0.20.1",
+ "bevy_math 0.20.1",
+ "bevy_picking 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_window 0.20.1",
  "log",
  "thiserror 2.0.18",
 ]
@@ -1508,53 +2447,115 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6a11df62e49897def470471551c02f13c6fb488e55dddb5ab7ef098132e07754"
 dependencies = [
  "bevy_a11y 0.18.1",
- "bevy_android",
- "bevy_animation",
- "bevy_anti_alias",
+ "bevy_android 0.18.1",
+ "bevy_animation 0.18.1",
+ "bevy_anti_alias 0.18.1",
  "bevy_app 0.18.1",
  "bevy_asset 0.18.1",
- "bevy_audio",
- "bevy_camera",
+ "bevy_audio 0.18.1",
+ "bevy_camera 0.18.1",
  "bevy_camera_controller",
  "bevy_color 0.18.1",
  "bevy_core_pipeline 0.18.1",
  "bevy_derive 0.18.1",
- "bevy_dev_tools",
+ "bevy_dev_tools 0.18.1",
  "bevy_diagnostic 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_feathers",
- "bevy_gilrs",
- "bevy_gizmos",
- "bevy_gizmos_render",
- "bevy_gltf",
- "bevy_image",
+ "bevy_feathers 0.18.1",
+ "bevy_gilrs 0.18.1",
+ "bevy_gizmos 0.18.1",
+ "bevy_gizmos_render 0.18.1",
+ "bevy_gltf 0.18.1",
+ "bevy_image 0.18.1",
  "bevy_input 0.18.1",
- "bevy_input_focus",
- "bevy_light",
+ "bevy_input_focus 0.18.1",
+ "bevy_light 0.18.1",
  "bevy_log 0.18.1",
  "bevy_math 0.18.1",
- "bevy_mesh",
- "bevy_pbr",
- "bevy_picking",
- "bevy_platform",
- "bevy_post_process",
+ "bevy_mesh 0.18.1",
+ "bevy_pbr 0.18.1",
+ "bevy_picking 0.18.1",
+ "bevy_platform 0.18.1",
+ "bevy_post_process 0.18.1",
  "bevy_ptr 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_render 0.18.1",
- "bevy_scene",
- "bevy_shader",
+ "bevy_scene 0.18.1",
+ "bevy_shader 0.18.1",
  "bevy_sprite 0.18.1",
- "bevy_sprite_render",
- "bevy_state",
+ "bevy_sprite_render 0.18.1",
+ "bevy_state 0.18.1",
  "bevy_tasks 0.18.1",
- "bevy_text",
+ "bevy_text 0.18.1",
  "bevy_time 0.18.1",
  "bevy_transform 0.18.1",
- "bevy_ui",
- "bevy_ui_render",
+ "bevy_ui 0.18.1",
+ "bevy_ui_render 0.18.1",
  "bevy_utils 0.18.1",
  "bevy_window 0.18.1",
  "bevy_winit 0.18.1",
+]
+
+[[package]]
+name = "bevy_internal"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5c1402190b1de36b317af1e9ff4f2f03e5478f0f9d9ac84ccf2ef01fa1dd8182"
+dependencies = [
+ "bevy_a11y 0.20.1",
+ "bevy_android 0.20.1",
+ "bevy_animation 0.20.1",
+ "bevy_anti_alias 0.20.1",
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_audio 0.20.1",
+ "bevy_camera 0.20.1",
+ "bevy_clipboard",
+ "bevy_color 0.20.1",
+ "bevy_core_pipeline 0.20.1",
+ "bevy_curve",
+ "bevy_derive 0.20.1",
+ "bevy_dev_tools 0.20.1",
+ "bevy_diagnostic 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_extract",
+ "bevy_feathers 0.20.1",
+ "bevy_gilrs 0.20.1",
+ "bevy_gizmos 0.20.1",
+ "bevy_gizmos_render 0.20.1",
+ "bevy_gltf 0.20.1",
+ "bevy_image 0.20.1",
+ "bevy_input 0.20.1",
+ "bevy_input_focus 0.20.1",
+ "bevy_light 0.20.1",
+ "bevy_log 0.20.1",
+ "bevy_material",
+ "bevy_math 0.20.1",
+ "bevy_mesh 0.20.1",
+ "bevy_pbr 0.20.1",
+ "bevy_picking 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_post_process 0.20.1",
+ "bevy_ptr 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_render 0.20.1",
+ "bevy_scene 0.20.1",
+ "bevy_shader 0.20.1",
+ "bevy_shape",
+ "bevy_sprite 0.20.1",
+ "bevy_sprite_render 0.20.1",
+ "bevy_state 0.20.1",
+ "bevy_tasks 0.20.1",
+ "bevy_text 0.20.1",
+ "bevy_time 0.20.1",
+ "bevy_transform 0.20.1",
+ "bevy_ui 0.20.1",
+ "bevy_ui_render 0.20.1",
+ "bevy_ui_widgets 0.20.1",
+ "bevy_utils 0.20.1",
+ "bevy_window 0.20.1",
+ "bevy_winit 0.20.1",
+ "bevy_world_serialization",
 ]
 
 [[package]]
@@ -1564,13 +2565,35 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4648e87419cbe93e322e3d9e13de2bc7365f4af5e838bd50d2f91e364831181b"
 dependencies = [
  "anyhow",
- "bevy",
+ "bevy 0.18.1",
  "bevy_math 0.18.1",
  "glam 0.25.0",
- "kira",
+ "kira 0.10.8",
  "mint",
  "parking_lot",
  "thiserror 2.0.18",
+ "uuid",
+]
+
+[[package]]
+name = "bevy_kira_audio"
+version = "0.27.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "392b9deb8205135a23f53d8c4e3dcfcdb14e37659d65a19cd9eb28758165169e"
+dependencies = [
+ "anyhow",
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_curve",
+ "bevy_ecs 0.20.1",
+ "bevy_math 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_transform 0.20.1",
+ "kira 0.12.1",
+ "parking_lot",
+ "thiserror 2.0.18",
+ "tracing",
  "uuid",
 ]
 
@@ -1582,17 +2605,45 @@ checksum = "4d9d2ac64390a9baacb3c0fa0f5456ac1553959d5a387874c102a09aab8b92cc"
 dependencies = [
  "bevy_app 0.18.1",
  "bevy_asset 0.18.1",
- "bevy_camera",
+ "bevy_camera 0.18.1",
  "bevy_color 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_image",
+ "bevy_image 0.18.1",
  "bevy_math 0.18.1",
- "bevy_mesh",
- "bevy_platform",
+ "bevy_mesh 0.18.1",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_transform 0.18.1",
  "bevy_utils 0.18.1",
  "tracing",
+]
+
+[[package]]
+name = "bevy_light"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a8454efb3391cff0b059470779e6bd4f2147c549833fa36e489f9b51019d7a0a"
+dependencies = [
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_camera 0.20.1",
+ "bevy_color 0.20.1",
+ "bevy_curve",
+ "bevy_ecs 0.20.1",
+ "bevy_gizmos 0.20.1",
+ "bevy_image 0.20.1",
+ "bevy_log 0.20.1",
+ "bevy_math 0.20.1",
+ "bevy_mesh 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_shape",
+ "bevy_transform 0.20.1",
+ "bevy_utils 0.20.1",
+ "half",
+ "smallvec",
+ "tracing",
+ "wgpu-types 30.0.1",
 ]
 
 [[package]]
@@ -1619,8 +2670,26 @@ dependencies = [
  "android_log-sys",
  "bevy_app 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_platform",
+ "bevy_platform 0.18.1",
  "bevy_utils 0.18.1",
+ "tracing",
+ "tracing-log",
+ "tracing-oslog",
+ "tracing-subscriber",
+ "tracing-wasm",
+]
+
+[[package]]
+name = "bevy_log"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "00742ce2ead8eb76bce32d6049f0ff4b8b60dc8da51a7bc764c69bcc4b32a061"
+dependencies = [
+ "android_log-sys",
+ "bevy_app 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_utils 0.20.1",
  "tracing",
  "tracing-log",
  "tracing-oslog",
@@ -1653,6 +2722,52 @@ dependencies = [
 ]
 
 [[package]]
+name = "bevy_macro_utils"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fdafa048d2bafad7fda1d5a207ab52a6513bbc3a778e5d9e6ab35ac6a41ae11d"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.117",
+ "toml_edit 0.25.11+spec-1.1.0",
+]
+
+[[package]]
+name = "bevy_material"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3f049627cf0bc06d04dfa1b448476b9597c46e51dc976b71b32ec7d63b17a100"
+dependencies = [
+ "bevy_asset 0.20.1",
+ "bevy_derive 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_material_macros",
+ "bevy_mesh 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_shader 0.20.1",
+ "bevy_utils 0.20.1",
+ "encase 0.12.0",
+ "smallvec",
+ "thiserror 2.0.18",
+ "tracing",
+ "variadics_please 2.0.0",
+ "wgpu-types 30.0.1",
+]
+
+[[package]]
+name = "bevy_material_macros"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "61b4c90f63e78206aefdc2e0a257af638ab92c2af071ad8fb4743e454607e71c"
+dependencies = [
+ "bevy_macro_utils 0.20.1",
+ "quote",
+ "syn 2.0.117",
+]
+
+[[package]]
 name = "bevy_math"
 version = "0.14.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1680,10 +2795,27 @@ dependencies = [
  "itertools 0.14.0",
  "libm",
  "rand 0.9.4",
- "rand_distr",
+ "rand_distr 0.5.1",
  "serde",
  "thiserror 2.0.18",
- "variadics_please",
+ "variadics_please 1.1.0",
+]
+
+[[package]]
+name = "bevy_math"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "17b8450e5d05ddd0cbba76e439c769f030a354a685630b919301071943487294"
+dependencies = [
+ "approx",
+ "bevy_reflect 0.20.1",
+ "derive_more 2.1.1",
+ "glam 0.33.12",
+ "libm",
+ "rand 0.10.2",
+ "serde",
+ "thiserror 2.0.18",
+ "variadics_please 2.0.0",
 ]
 
 [[package]]
@@ -1696,10 +2828,10 @@ dependencies = [
  "bevy_asset 0.18.1",
  "bevy_derive 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_image",
+ "bevy_image 0.18.1",
  "bevy_math 0.18.1",
  "bevy_mikktspace 0.17.0-dev",
- "bevy_platform",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_transform 0.18.1",
  "bitflags 2.11.1",
@@ -1709,6 +2841,36 @@ dependencies = [
  "thiserror 2.0.18",
  "tracing",
  "wgpu-types 27.0.1",
+]
+
+[[package]]
+name = "bevy_mesh"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5f55f324b4204150efb53cb54657dcc8c45cf619adbc3e67c0c6d51ba6fc95ba"
+dependencies = [
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_derive 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_encase_derive 0.20.1",
+ "bevy_math 0.20.1",
+ "bevy_mikktspace 1.0.0",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_shape",
+ "bevy_transform 0.20.1",
+ "bitflags 2.11.1",
+ "bytemuck",
+ "derive_more 2.1.1",
+ "encase 0.12.0",
+ "glam 0.33.12",
+ "half",
+ "hexasphere 19.0.0",
+ "serde",
+ "thiserror 2.0.18",
+ "tracing",
+ "wgpu-types 30.0.1",
 ]
 
 [[package]]
@@ -1727,12 +2889,30 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7ef8e4b7e61dfe7719bb03c884dc270cd46a82efb40f93e9933b990c5c190c59"
 
 [[package]]
+name = "bevy_mikktspace"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bff34eb29ff4b8a8688bc7299f14fb6b597461ca80fec03ed7d22939ab33e48f"
+
+[[package]]
 name = "bevy_obj"
 version = "0.18.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0b073a19fcbc0ad9c1dbe4a97983d880383d9ae1f84ced60d5e413e73727692d"
 dependencies = [
- "bevy",
+ "bevy 0.18.1",
+ "serde",
+ "thiserror 2.0.18",
+ "wobj",
+]
+
+[[package]]
+name = "bevy_obj"
+version = "0.20.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2589001f8572dc251e7f15d907b57a861ce675c229cf86df16c2dd55c578b39d"
+dependencies = [
+ "bevy 0.20.1",
  "serde",
  "thiserror 2.0.18",
  "wobj",
@@ -1766,21 +2946,21 @@ checksum = "a5ab6944ffc6fd71604c0fbca68cc3e2a3654edfcdbfd232f9d8b88e3d20fdc0"
 dependencies = [
  "bevy_app 0.18.1",
  "bevy_asset 0.18.1",
- "bevy_camera",
+ "bevy_camera 0.18.1",
  "bevy_color 0.18.1",
  "bevy_core_pipeline 0.18.1",
  "bevy_derive 0.18.1",
  "bevy_diagnostic 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_image",
- "bevy_light",
+ "bevy_image 0.18.1",
+ "bevy_light 0.18.1",
  "bevy_log 0.18.1",
  "bevy_math 0.18.1",
- "bevy_mesh",
- "bevy_platform",
+ "bevy_mesh 0.18.1",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_render 0.18.1",
- "bevy_shader",
+ "bevy_shader 0.18.1",
  "bevy_transform 0.18.1",
  "bevy_utils 0.18.1",
  "bitflags 2.11.1",
@@ -1796,6 +2976,51 @@ dependencies = [
 ]
 
 [[package]]
+name = "bevy_pbr"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1138d6ed9bbcc43a4d83878062869c20d4292f1112b177acfc1a20cf6ae14f3e"
+dependencies = [
+ "arrayvec",
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_camera 0.20.1",
+ "bevy_color 0.20.1",
+ "bevy_core_pipeline 0.20.1",
+ "bevy_derive 0.20.1",
+ "bevy_diagnostic 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_extract",
+ "bevy_gltf 0.20.1",
+ "bevy_image 0.20.1",
+ "bevy_light 0.20.1",
+ "bevy_log 0.20.1",
+ "bevy_material",
+ "bevy_math 0.20.1",
+ "bevy_mesh 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_render 0.20.1",
+ "bevy_shader 0.20.1",
+ "bevy_shape",
+ "bevy_tasks 0.20.1",
+ "bevy_transform 0.20.1",
+ "bevy_utils 0.20.1",
+ "bitflags 2.11.1",
+ "bytemuck",
+ "derive_more 2.1.1",
+ "fixedbitset 0.5.7",
+ "indexmap",
+ "nonmax",
+ "offset-allocator",
+ "smallvec",
+ "static_assertions",
+ "thiserror 2.0.18",
+ "tracing",
+ "wgpu-types 30.0.1",
+]
+
+[[package]]
 name = "bevy_picking"
 version = "0.18.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1803,17 +3028,42 @@ checksum = "b7d524dbc8f2c9e73f7ab70c148c8f7886f3c24b8aa8c252a38ba68ed06cbf10"
 dependencies = [
  "bevy_app 0.18.1",
  "bevy_asset 0.18.1",
- "bevy_camera",
+ "bevy_camera 0.18.1",
  "bevy_derive 0.18.1",
  "bevy_ecs 0.18.1",
  "bevy_input 0.18.1",
  "bevy_math 0.18.1",
- "bevy_mesh",
- "bevy_platform",
+ "bevy_mesh 0.18.1",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_time 0.18.1",
  "bevy_transform 0.18.1",
  "bevy_window 0.18.1",
+ "crossbeam-channel",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "bevy_picking"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "75e55df29bec491abfaec21f4ce211ff90169be815e7cb4ccbd76872d6e2babf"
+dependencies = [
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_camera 0.20.1",
+ "bevy_derive 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_input 0.20.1",
+ "bevy_math 0.20.1",
+ "bevy_mesh 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_shape",
+ "bevy_time 0.20.1",
+ "bevy_transform 0.20.1",
+ "bevy_window 0.20.1",
  "crossbeam-channel",
  "tracing",
  "uuid",
@@ -1833,10 +3083,33 @@ dependencies = [
  "portable-atomic",
  "portable-atomic-util",
  "serde",
- "spin",
+ "spin 0.10.0",
  "wasm-bindgen",
  "wasm-bindgen-futures",
  "web-time",
+]
+
+[[package]]
+name = "bevy_platform"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9c1280bc12c975ddb041b8341b005415024994477479861ea4490b9b7f9f6185"
+dependencies = [
+ "bytemuck",
+ "critical-section",
+ "foldhash 0.2.0",
+ "futures-channel",
+ "futures-lite",
+ "hashbrown 0.16.1",
+ "js-sys",
+ "portable-atomic",
+ "portable-atomic-util",
+ "serde",
+ "spin 0.12.3",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-time",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1847,23 +3120,50 @@ checksum = "8f77a4e894aea992e3d6938f1d5898a1cdbb87dba6eebfb95cb4038d0a2600e9"
 dependencies = [
  "bevy_app 0.18.1",
  "bevy_asset 0.18.1",
- "bevy_camera",
+ "bevy_camera 0.18.1",
  "bevy_color 0.18.1",
  "bevy_core_pipeline 0.18.1",
  "bevy_derive 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_image",
+ "bevy_image 0.18.1",
  "bevy_math 0.18.1",
- "bevy_platform",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_render 0.18.1",
- "bevy_shader",
+ "bevy_shader 0.18.1",
  "bevy_transform 0.18.1",
  "bevy_utils 0.18.1",
  "bevy_window 0.18.1",
  "bitflags 2.11.1",
  "nonmax",
  "radsort",
+ "smallvec",
+ "thiserror 2.0.18",
+ "tracing",
+]
+
+[[package]]
+name = "bevy_post_process"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "16a897d6318ed562de228d026b4c4f384c7430fff027c2b4d35367bdad0151ec"
+dependencies = [
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_camera 0.20.1",
+ "bevy_color 0.20.1",
+ "bevy_core_pipeline 0.20.1",
+ "bevy_curve",
+ "bevy_derive 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_extract",
+ "bevy_image 0.20.1",
+ "bevy_math 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_render 0.20.1",
+ "bevy_shader 0.20.1",
+ "bevy_utils 0.20.1",
  "smallvec",
  "thiserror 2.0.18",
  "tracing",
@@ -1882,16 +3182,35 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c7a9329e8dc4e01ced480eeec4902e6d7cb56e56ec37f6fbc4323e5c937290a7"
 
 [[package]]
+name = "bevy_ptr"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "845b9f43ea7e4be1a19b93673325d47c091df8e3a57a2cd30dd003d0972796be"
+
+[[package]]
 name = "bevy_rapier2d"
 version = "0.34.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4565a9a993030725a654623485963f535a8568cb5982a8928d5fcf1a5aeda61f"
 dependencies = [
- "bevy",
+ "bevy 0.18.1",
  "bitflags 2.11.1",
  "log",
- "nalgebra",
- "rapier2d",
+ "nalgebra 0.34.2",
+ "rapier2d 0.32.0",
+]
+
+[[package]]
+name = "bevy_rapier2d"
+version = "0.37.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "763220ef3dbda6df619e5d165ddad7c6d4f4b3789138542640e431ffab04a5cb"
+dependencies = [
+ "bevy 0.20.1",
+ "bitflags 2.11.1",
+ "log",
+ "nalgebra 0.35.0",
+ "rapier2d 0.36.1",
 ]
 
 [[package]]
@@ -1920,7 +3239,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d1dfeb67a9fe4f59003a84f5f99ba6302141c70e926601cbc6abfd4a1eea9ca9"
 dependencies = [
  "assert_type_match",
- "bevy_platform",
+ "bevy_platform 0.18.1",
  "bevy_ptr 0.18.1",
  "bevy_reflect_derive 0.18.1",
  "bevy_utils 0.18.1",
@@ -1938,8 +3257,37 @@ dependencies = [
  "smol_str",
  "thiserror 2.0.18",
  "uuid",
- "variadics_please",
+ "variadics_please 1.1.0",
  "wgpu-types 27.0.1",
+]
+
+[[package]]
+name = "bevy_reflect"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "31e275d95c84140ae51d58a9e8cae5cf9ed687b59d10e69bfec8da480f5c667f"
+dependencies = [
+ "assert_type_match",
+ "bevy_platform 0.20.1",
+ "bevy_ptr 0.20.1",
+ "bevy_reflect_derive 0.20.1",
+ "bevy_utils 0.20.1",
+ "derive_more 2.1.1",
+ "disqualified",
+ "downcast-rs 2.0.2",
+ "erased-serde",
+ "foldhash 0.2.0",
+ "glam 0.33.12",
+ "indexmap",
+ "inventory",
+ "petgraph 0.8.3",
+ "serde",
+ "smallvec",
+ "smol_str",
+ "thiserror 2.0.18",
+ "uuid",
+ "variadics_please 2.0.0",
+ "wgpu-types 30.0.1",
 ]
 
 [[package]]
@@ -1962,6 +3310,20 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "475f68c93e9cd5f17e9167635c8533a4f388f12d38245a202359e4c2721d87ba"
 dependencies = [
  "bevy_macro_utils 0.18.1",
+ "indexmap",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.117",
+ "uuid",
+]
+
+[[package]]
+name = "bevy_reflect_derive"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c1f0add6e1437551a7f26d22458b6eece9a3e38a5dba0a663a753ab4385d9bfc"
+dependencies = [
+ "bevy_macro_utils 0.20.1",
  "indexmap",
  "proc-macro2",
  "quote",
@@ -2024,19 +3386,19 @@ dependencies = [
  "async-channel",
  "bevy_app 0.18.1",
  "bevy_asset 0.18.1",
- "bevy_camera",
+ "bevy_camera 0.18.1",
  "bevy_color 0.18.1",
  "bevy_derive 0.18.1",
  "bevy_diagnostic 0.18.1",
  "bevy_ecs 0.18.1",
  "bevy_encase_derive 0.18.1",
- "bevy_image",
+ "bevy_image 0.18.1",
  "bevy_math 0.18.1",
- "bevy_mesh",
- "bevy_platform",
+ "bevy_mesh 0.18.1",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_render_macros 0.18.1",
- "bevy_shader",
+ "bevy_shader 0.18.1",
  "bevy_tasks 0.18.1",
  "bevy_time 0.18.1",
  "bevy_transform 0.18.1",
@@ -2059,10 +3421,68 @@ dependencies = [
  "smallvec",
  "thiserror 2.0.18",
  "tracing",
- "variadics_please",
+ "variadics_please 1.1.0",
  "wasm-bindgen",
  "web-sys",
  "wgpu 27.0.1",
+]
+
+[[package]]
+name = "bevy_render"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0c74591faf8ff1b84beb59e93f05b233a03c62d1cbc446874bd2231b72dde184"
+dependencies = [
+ "async-channel",
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_camera 0.20.1",
+ "bevy_color 0.20.1",
+ "bevy_derive 0.20.1",
+ "bevy_diagnostic 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_encase_derive 0.20.1",
+ "bevy_extract",
+ "bevy_extract_macros",
+ "bevy_image 0.20.1",
+ "bevy_log 0.20.1",
+ "bevy_material",
+ "bevy_material_macros",
+ "bevy_math 0.20.1",
+ "bevy_mesh 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_render_macros 0.20.1",
+ "bevy_shader 0.20.1",
+ "bevy_shape",
+ "bevy_tasks 0.20.1",
+ "bevy_time 0.20.1",
+ "bevy_transform 0.20.1",
+ "bevy_utils 0.20.1",
+ "bevy_window 0.20.1",
+ "bitflags 2.11.1",
+ "bytemuck",
+ "derive_more 2.1.1",
+ "downcast-rs 2.0.2",
+ "encase 0.12.0",
+ "glam 0.33.12",
+ "image",
+ "indexmap",
+ "itertools 0.14.0",
+ "js-sys",
+ "nonmax",
+ "offset-allocator",
+ "send_wrapper",
+ "smallvec",
+ "static_assertions",
+ "thiserror 2.0.18",
+ "tracing",
+ "variadics_please 2.0.0",
+ "wasm-bindgen",
+ "weak-table",
+ "web-sys",
+ "wgpu 30.0.1",
+ "wgpu-types 30.0.1",
 ]
 
 [[package]]
@@ -2090,6 +3510,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "bevy_render_macros"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dc8882ebeef5ed3b9f48d776fd01e36fded2d69574faf775fb25738298a4fbc7"
+dependencies = [
+ "bevy_extract_macros",
+ "bevy_macro_utils 0.20.1",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.117",
+]
+
+[[package]]
 name = "bevy_scene"
 version = "0.18.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2097,10 +3530,10 @@ checksum = "34cc1047d85ec8048261b63ef675c12f1e6b5782dc0b422fbcee0c140d026bd4"
 dependencies = [
  "bevy_app 0.18.1",
  "bevy_asset 0.18.1",
- "bevy_camera",
+ "bevy_camera 0.18.1",
  "bevy_derive 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_platform",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_transform 0.18.1",
  "bevy_utils 0.18.1",
@@ -2112,13 +3545,47 @@ dependencies = [
 ]
 
 [[package]]
+name = "bevy_scene"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "afae77d736b996cc89f542510ded9923df7fabeeb2c8c1bddf8efa1397994c60"
+dependencies = [
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_derive 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_log 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_scene_macros",
+ "bevy_utils 0.20.1",
+ "smallvec",
+ "thiserror 2.0.18",
+ "tracing",
+ "variadics_please 2.0.0",
+]
+
+[[package]]
+name = "bevy_scene_macros"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0461a8968b37cee3e1fa249323515f171ba9fe2daeb26cc2e75343ff10f50079"
+dependencies = [
+ "bevy_ecs_macro_logic",
+ "bevy_macro_utils 0.20.1",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.117",
+]
+
+[[package]]
 name = "bevy_shader"
 version = "0.18.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9eea95f0273c32be13d6a0b799a93bc256ad7830759ede595c404d5234302da2"
 dependencies = [
  "bevy_asset 0.18.1",
- "bevy_platform",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
  "naga 27.0.3",
  "naga_oil 0.20.0",
@@ -2126,6 +3593,39 @@ dependencies = [
  "thiserror 2.0.18",
  "tracing",
  "wgpu-types 27.0.1",
+]
+
+[[package]]
+name = "bevy_shader"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c6666ae130a5d6c1be72e2669ee8ae8d1c7f641f3da37915f77cc1f85806a62b"
+dependencies = [
+ "bevy_asset 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_utils 0.20.1",
+ "serde",
+ "thiserror 2.0.18",
+ "tracing",
+ "wesl",
+ "wgpu-types 30.0.1",
+]
+
+[[package]]
+name = "bevy_shape"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bc07362ea41db62a442572757ec576239ba4644349df3c646685fc1c526e4608"
+dependencies = [
+ "arrayvec",
+ "bevy_math 0.20.1",
+ "bevy_reflect 0.20.1",
+ "derive_more 2.1.1",
+ "rand 0.10.2",
+ "rand_distr 0.6.0",
+ "serde",
+ "thiserror 2.0.18",
 ]
 
 [[package]]
@@ -2148,7 +3648,7 @@ dependencies = [
  "bitflags 2.11.1",
  "bytemuck",
  "fixedbitset 0.5.7",
- "guillotiere",
+ "guillotiere 0.6.2",
  "radsort",
  "rectangle-pack",
  "thiserror 1.0.69",
@@ -2162,21 +3662,47 @@ checksum = "96ec5bc0cbdee551b610a46f41d30374bbe42b8951ffc676253c6243ab2b9395"
 dependencies = [
  "bevy_app 0.18.1",
  "bevy_asset 0.18.1",
- "bevy_camera",
+ "bevy_camera 0.18.1",
  "bevy_color 0.18.1",
  "bevy_derive 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_image",
+ "bevy_image 0.18.1",
  "bevy_math 0.18.1",
- "bevy_mesh",
- "bevy_picking",
+ "bevy_mesh 0.18.1",
+ "bevy_picking 0.18.1",
  "bevy_reflect 0.18.1",
- "bevy_text",
+ "bevy_text 0.18.1",
  "bevy_transform 0.18.1",
  "bevy_window 0.18.1",
  "radsort",
  "tracing",
  "wgpu-types 27.0.1",
+]
+
+[[package]]
+name = "bevy_sprite"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f05887e44a45817479f098468d7adc60a632827058a004c20ac1b2a47142f669"
+dependencies = [
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_camera 0.20.1",
+ "bevy_color 0.20.1",
+ "bevy_derive 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_image 0.20.1",
+ "bevy_log 0.20.1",
+ "bevy_math 0.20.1",
+ "bevy_mesh 0.20.1",
+ "bevy_picking 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_text 0.20.1",
+ "bevy_transform 0.20.1",
+ "bevy_window 0.20.1",
+ "radsort",
+ "tracing",
+ "wgpu-types 30.0.1",
 ]
 
 [[package]]
@@ -2187,20 +3713,20 @@ checksum = "b82cb08905e7ddcea2694a95f757ae7f1fd01e6a7304076bad595d2158e4bfe0"
 dependencies = [
  "bevy_app 0.18.1",
  "bevy_asset 0.18.1",
- "bevy_camera",
+ "bevy_camera 0.18.1",
  "bevy_color 0.18.1",
  "bevy_core_pipeline 0.18.1",
  "bevy_derive 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_image",
+ "bevy_image 0.18.1",
  "bevy_math 0.18.1",
- "bevy_mesh",
- "bevy_platform",
+ "bevy_mesh 0.18.1",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_render 0.18.1",
- "bevy_shader",
+ "bevy_shader 0.18.1",
  "bevy_sprite 0.18.1",
- "bevy_text",
+ "bevy_text 0.18.1",
  "bevy_transform 0.18.1",
  "bevy_utils 0.18.1",
  "bitflags 2.11.1",
@@ -2212,6 +3738,43 @@ dependencies = [
 ]
 
 [[package]]
+name = "bevy_sprite_render"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "992e4dd140c8961242c164d6b458c7b53b6e983c4601baac2714fc2083cbe2b8"
+dependencies = [
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_camera 0.20.1",
+ "bevy_color 0.20.1",
+ "bevy_core_pipeline 0.20.1",
+ "bevy_derive 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_extract",
+ "bevy_image 0.20.1",
+ "bevy_material",
+ "bevy_math 0.20.1",
+ "bevy_mesh 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_render 0.20.1",
+ "bevy_shader 0.20.1",
+ "bevy_shape",
+ "bevy_sprite 0.20.1",
+ "bevy_text 0.20.1",
+ "bevy_transform 0.20.1",
+ "bevy_utils 0.20.1",
+ "bitflags 2.11.1",
+ "bytemuck",
+ "derive_more 2.1.1",
+ "fixedbitset 0.5.7",
+ "nonmax",
+ "smallvec",
+ "static_assertions",
+ "tracing",
+]
+
+[[package]]
 name = "bevy_state"
 version = "0.18.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2219,12 +3782,28 @@ checksum = "0ae0682968e97d29c1eccc8c6bb6283f2678d362779bc03f1bb990967059473b"
 dependencies = [
  "bevy_app 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_platform",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
- "bevy_state_macros",
+ "bevy_state_macros 0.18.1",
  "bevy_utils 0.18.1",
  "log",
- "variadics_please",
+ "variadics_please 1.1.0",
+]
+
+[[package]]
+name = "bevy_state"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5f07338f24a4c1fc772543d7303be5cbdff98fc146ab70e24c2f0556b7f3d6f8"
+dependencies = [
+ "bevy_app 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_state_macros 0.20.1",
+ "bevy_utils 0.20.1",
+ "log",
+ "variadics_please 2.0.0",
 ]
 
 [[package]]
@@ -2234,6 +3813,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "73d32f90f9cfcef5a44401db7ce206770daaa1707b0fb95eb7a96a6933f54f1b"
 dependencies = [
  "bevy_macro_utils 0.18.1",
+ "quote",
+ "syn 2.0.117",
+]
+
+[[package]]
+name = "bevy_state_macros"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e456c329db803d9d17568e687444a642fb5f6cef569ffc591e40fe293fc2ffac"
+dependencies = [
+ "bevy_macro_utils 0.20.1",
  "quote",
  "syn 2.0.117",
 ]
@@ -2259,13 +3849,32 @@ dependencies = [
  "async-executor",
  "async-task",
  "atomic-waker",
- "bevy_platform",
+ "bevy_platform 0.18.1",
  "concurrent-queue",
  "crossbeam-queue",
  "derive_more 2.1.1",
  "futures-lite",
  "heapless",
  "pin-project",
+]
+
+[[package]]
+name = "bevy_tasks"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "84c634a7f09e9ccd26137a2f541ab670c84854a1af4107fecca1541cfcd1b466"
+dependencies = [
+ "async-channel",
+ "async-executor",
+ "async-task",
+ "atomic-waker",
+ "bevy_platform 0.20.1",
+ "concurrent-queue",
+ "crossbeam-queue",
+ "derive_more 2.1.1",
+ "futures-lite",
+ "heapless",
+ "web-task",
 ]
 
 [[package]]
@@ -2279,10 +3888,10 @@ dependencies = [
  "bevy_color 0.18.1",
  "bevy_derive 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_image",
+ "bevy_image 0.18.1",
  "bevy_log 0.18.1",
  "bevy_math 0.18.1",
- "bevy_platform",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_utils 0.18.1",
  "cosmic-text",
@@ -2292,6 +3901,35 @@ dependencies = [
  "thiserror 2.0.18",
  "tracing",
  "wgpu-types 27.0.1",
+]
+
+[[package]]
+name = "bevy_text"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "acee0f4cd88beed48dd1bce01759bc00fc68f9294d34fae4f5f63d881e50fea6"
+dependencies = [
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_clipboard",
+ "bevy_color 0.20.1",
+ "bevy_derive 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_image 0.20.1",
+ "bevy_log 0.20.1",
+ "bevy_math 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_utils 0.20.1",
+ "parley",
+ "serde",
+ "smallvec",
+ "smol_str",
+ "swash",
+ "sys-locale",
+ "thiserror 2.0.18",
+ "tracing",
+ "wgpu-types 30.0.1",
 ]
 
 [[package]]
@@ -2316,8 +3954,23 @@ checksum = "b5ef9af4e523195e561074cf60fbfad0f4cb8d1db504855fee3c4ce8896c7244"
 dependencies = [
  "bevy_app 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_platform",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
+ "crossbeam-channel",
+ "log",
+ "serde",
+]
+
+[[package]]
+name = "bevy_time"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e6f52269fa80326e6d0a9c6e53431fc448651d7fbbb719aa9dfbd4895369ef54"
+dependencies = [
+ "bevy_app 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
  "crossbeam-channel",
  "log",
  "serde",
@@ -2356,12 +4009,39 @@ dependencies = [
 ]
 
 [[package]]
+name = "bevy_transform"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ef20be97ccdd905cc3f9b66dbea1108ac6bffb1bb9cf9d0b44acd057d10116e9"
+dependencies = [
+ "bevy_app 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_math 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_tasks 0.20.1",
+ "bevy_utils 0.20.1",
+ "derive_more 2.1.1",
+ "serde",
+ "thiserror 2.0.18",
+]
+
+[[package]]
 name = "bevy_tweening"
 version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "af8511c4208a4eb3fdec028088a2ff63f2a4ae4a7079eeb56a0cffae19fe064f"
 dependencies = [
- "bevy",
+ "bevy 0.18.1",
+ "thiserror 2.0.18",
+]
+
+[[package]]
+name = "bevy_tweening"
+version = "0.17.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d0f39122cd18e122ad5ec486bd76a0c0a3061d76453ae413c13d9a633fb7611a"
+dependencies = [
+ "bevy 0.20.1",
  "thiserror 2.0.18",
 ]
 
@@ -2375,25 +4055,63 @@ dependencies = [
  "bevy_a11y 0.18.1",
  "bevy_app 0.18.1",
  "bevy_asset 0.18.1",
- "bevy_camera",
+ "bevy_camera 0.18.1",
  "bevy_color 0.18.1",
  "bevy_derive 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_image",
+ "bevy_image 0.18.1",
  "bevy_input 0.18.1",
- "bevy_input_focus",
+ "bevy_input_focus 0.18.1",
  "bevy_math 0.18.1",
- "bevy_picking",
- "bevy_platform",
+ "bevy_picking 0.18.1",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_sprite 0.18.1",
- "bevy_text",
+ "bevy_text 0.18.1",
  "bevy_transform 0.18.1",
  "bevy_utils 0.18.1",
  "bevy_window 0.18.1",
  "derive_more 2.1.1",
  "smallvec",
- "taffy",
+ "taffy 0.9.2",
+ "thiserror 2.0.18",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "bevy_ui"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "64c375f27a61de095e49bd0426a5249b91bf72e2ab749680097f4419d5a7f255"
+dependencies = [
+ "accesskit 0.24.1",
+ "bevy_a11y 0.20.1",
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_camera 0.20.1",
+ "bevy_color 0.20.1",
+ "bevy_derive 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_image 0.20.1",
+ "bevy_input 0.20.1",
+ "bevy_input_focus 0.20.1",
+ "bevy_log 0.20.1",
+ "bevy_math 0.20.1",
+ "bevy_picking 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_sprite 0.20.1",
+ "bevy_text 0.20.1",
+ "bevy_time 0.20.1",
+ "bevy_transform 0.20.1",
+ "bevy_utils 0.20.1",
+ "bevy_window 0.20.1",
+ "derive_more 2.1.1",
+ "parley",
+ "smallvec",
+ "swash",
+ "taffy 0.14.0",
  "thiserror 2.0.18",
  "tracing",
  "uuid",
@@ -2407,26 +4125,62 @@ checksum = "c2c35402d8a052f512e3fec1f36b26e83eee713fcca57f965c244ee795e1fcb0"
 dependencies = [
  "bevy_app 0.18.1",
  "bevy_asset 0.18.1",
- "bevy_camera",
+ "bevy_camera 0.18.1",
  "bevy_color 0.18.1",
  "bevy_core_pipeline 0.18.1",
  "bevy_derive 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_image",
+ "bevy_image 0.18.1",
  "bevy_math 0.18.1",
- "bevy_mesh",
- "bevy_platform",
+ "bevy_mesh 0.18.1",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_render 0.18.1",
- "bevy_shader",
+ "bevy_shader 0.18.1",
  "bevy_sprite 0.18.1",
- "bevy_sprite_render",
- "bevy_text",
+ "bevy_sprite_render 0.18.1",
+ "bevy_text 0.18.1",
  "bevy_transform 0.18.1",
- "bevy_ui",
+ "bevy_ui 0.18.1",
  "bevy_utils 0.18.1",
  "bytemuck",
  "derive_more 2.1.1",
+ "tracing",
+]
+
+[[package]]
+name = "bevy_ui_render"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f32b47795aa1e5c465246cbf43e010cd75127eeb5ec0c0d0faaf23e98879e1ef"
+dependencies = [
+ "bevy_a11y 0.20.1",
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_camera 0.20.1",
+ "bevy_color 0.20.1",
+ "bevy_core_pipeline 0.20.1",
+ "bevy_derive 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_extract",
+ "bevy_image 0.20.1",
+ "bevy_input_focus 0.20.1",
+ "bevy_math 0.20.1",
+ "bevy_mesh 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_render 0.20.1",
+ "bevy_shader 0.20.1",
+ "bevy_sprite 0.20.1",
+ "bevy_sprite_render 0.20.1",
+ "bevy_text 0.20.1",
+ "bevy_transform 0.20.1",
+ "bevy_ui 0.20.1",
+ "bevy_utils 0.20.1",
+ "bytemuck",
+ "derive_more 2.1.1",
+ "indexmap",
+ "smallvec",
  "tracing",
 ]
 
@@ -2439,15 +4193,42 @@ dependencies = [
  "accesskit 0.21.1",
  "bevy_a11y 0.18.1",
  "bevy_app 0.18.1",
- "bevy_camera",
+ "bevy_camera 0.18.1",
  "bevy_ecs 0.18.1",
  "bevy_input 0.18.1",
- "bevy_input_focus",
+ "bevy_input_focus 0.18.1",
  "bevy_log 0.18.1",
  "bevy_math 0.18.1",
- "bevy_picking",
+ "bevy_picking 0.18.1",
  "bevy_reflect 0.18.1",
- "bevy_ui",
+ "bevy_ui 0.18.1",
+]
+
+[[package]]
+name = "bevy_ui_widgets"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "41147a5459b0eaa5534e0a2c4f73999608bd21b369632cf5f3039e0d7d90e2d3"
+dependencies = [
+ "accesskit 0.24.1",
+ "bevy_a11y 0.20.1",
+ "bevy_app 0.20.1",
+ "bevy_camera 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_input 0.20.1",
+ "bevy_input_focus 0.20.1",
+ "bevy_log 0.20.1",
+ "bevy_math 0.20.1",
+ "bevy_picking 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_text 0.20.1",
+ "bevy_time 0.20.1",
+ "bevy_ui 0.20.1",
+ "bevy_window 0.20.1",
+ "parley",
+ "smol_str",
+ "web-sys",
 ]
 
 [[package]]
@@ -2471,8 +4252,21 @@ version = "0.18.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2111910cd7a4b1e6ce07eaaeb6f68a2c0ea0ca609ed0d0d506e3eb161101435b"
 dependencies = [
- "bevy_platform",
+ "bevy_platform 0.18.1",
  "disqualified",
+ "thread_local",
+]
+
+[[package]]
+name = "bevy_utils"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b1565ae7a124e68a39321620c5339eb501694357c40f50a74413034ed683cdf9"
+dependencies = [
+ "async-channel",
+ "bevy_platform 0.20.1",
+ "disqualified",
+ "indexmap",
  "thread_local",
 ]
 
@@ -2512,11 +4306,30 @@ dependencies = [
  "bevy_app 0.18.1",
  "bevy_asset 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_image",
+ "bevy_image 0.18.1",
  "bevy_input 0.18.1",
  "bevy_math 0.18.1",
- "bevy_platform",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
+ "log",
+ "raw-window-handle",
+ "serde",
+]
+
+[[package]]
+name = "bevy_window"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "796034cbdfa9e8c3f512d659a10b110d7a11004253061a007184451013e7f23f"
+dependencies = [
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_image 0.20.1",
+ "bevy_input 0.20.1",
+ "bevy_math 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
  "log",
  "raw-window-handle",
  "serde",
@@ -2560,17 +4373,17 @@ dependencies = [
  "accesskit_winit 0.29.2",
  "approx",
  "bevy_a11y 0.18.1",
- "bevy_android",
+ "bevy_android 0.18.1",
  "bevy_app 0.18.1",
  "bevy_asset 0.18.1",
  "bevy_derive 0.18.1",
  "bevy_ecs 0.18.1",
- "bevy_image",
+ "bevy_image 0.18.1",
  "bevy_input 0.18.1",
- "bevy_input_focus",
+ "bevy_input_focus 0.18.1",
  "bevy_log 0.18.1",
  "bevy_math 0.18.1",
- "bevy_platform",
+ "bevy_platform 0.18.1",
  "bevy_reflect 0.18.1",
  "bevy_tasks 0.18.1",
  "bevy_window 0.18.1",
@@ -2582,6 +4395,61 @@ dependencies = [
  "web-sys",
  "wgpu-types 27.0.1",
  "winit",
+]
+
+[[package]]
+name = "bevy_winit"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "397c685e6ab6d4d87b89fb4ce11993c223d0e3c7b34c415cb4b9f69f213d85b6"
+dependencies = [
+ "accesskit 0.24.1",
+ "accesskit_winit 0.33.2",
+ "approx",
+ "bevy_a11y 0.20.1",
+ "bevy_android 0.20.1",
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_derive 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_image 0.20.1",
+ "bevy_input 0.20.1",
+ "bevy_input_focus 0.20.1",
+ "bevy_log 0.20.1",
+ "bevy_math 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_tasks 0.20.1",
+ "bevy_window 0.20.1",
+ "bytemuck",
+ "js-sys",
+ "tracing",
+ "wasm-bindgen",
+ "web-sys",
+ "wgpu-types 30.0.1",
+ "winit",
+]
+
+[[package]]
+name = "bevy_world_serialization"
+version = "0.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "21d5dfdf18b7f065a23d5ac30e393c82791326d91bd0358f47c75ffcfec855f3"
+dependencies = [
+ "bevy_app 0.20.1",
+ "bevy_asset 0.20.1",
+ "bevy_camera 0.20.1",
+ "bevy_derive 0.20.1",
+ "bevy_ecs 0.20.1",
+ "bevy_platform 0.20.1",
+ "bevy_reflect 0.20.1",
+ "bevy_transform 0.20.1",
+ "bevy_utils 0.20.1",
+ "derive_more 2.1.1",
+ "ron 0.12.1",
+ "serde",
+ "thiserror 2.0.18",
+ "uuid",
 ]
 
 [[package]]
@@ -2621,6 +4489,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "bit-set"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "09ec2f926cc3060f09db9ebc5b52823d85268d24bb917e472c0c4bea35780a7d"
+dependencies = [
+ "bit-vec 0.9.1",
+]
+
+[[package]]
 name = "bit-vec"
 version = "0.6.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2631,6 +4508,12 @@ name = "bit-vec"
 version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5e764a1d40d510daf35e07be9eb06e75770908c27d411ee6c92109c9840eaaf7"
+
+[[package]]
+name = "bit-vec"
+version = "0.9.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b71798fca2c1fe1086445a7258a4bc81e6e49dcd24c8d0dd9a1e57395b603f51"
 
 [[package]]
 name = "bitflags"
@@ -2646,6 +4529,18 @@ checksum = "c4512299f36f043ab09a583e57bceb5a5aab7a73db1805848e8fef3c9e8c78b3"
 dependencies = [
  "bytemuck",
  "serde_core",
+]
+
+[[package]]
+name = "bitvec"
+version = "1.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ddcec3d12c579d40898fe0a9a358a803c23e9c52ca3c425707f81c9436211837"
+dependencies = [
+ "funty",
+ "radium",
+ "tap",
+ "wyz",
 ]
 
 [[package]]
@@ -2804,7 +4699,7 @@ version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6fac387a98bb7c37292057cffc56d62ecb629900026402633ae9160df93a8766"
 dependencies = [
- "nom",
+ "nom 7.1.3",
 ]
 
 [[package]]
@@ -2821,9 +4716,9 @@ checksum = "fd16c4719339c4530435d38e511904438d07cce7950afa3718a84ac36c10e89e"
 
 [[package]]
 name = "cfg_aliases"
-version = "0.2.1"
+version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "613afe47fcd5fac7ccf1db93babcb082c5994d996f20b8b159f2ad1658eb5724"
+checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
 
 [[package]]
 name = "chacha20"
@@ -2876,6 +4771,21 @@ dependencies = [
  "termcolor",
  "unicode-width 0.2.2",
 ]
+
+[[package]]
+name = "codespan-reporting"
+version = "0.13.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "af491d569909a7e4dee0ad7db7f5341fef5c614d5b8ec8cf765732aba3cff681"
+dependencies = [
+ "unicode-width 0.2.2",
+]
+
+[[package]]
+name = "colorchoice"
+version = "1.0.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
 
 [[package]]
 name = "com"
@@ -3071,6 +4981,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "coreaudio-rs"
+version = "0.13.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1aae284fbaf7d27aa0e292f7677dfbe26503b0d555026f702940805a630eac17"
+dependencies = [
+ "bitflags 1.3.2",
+ "libc",
+ "objc2-audio-toolbox",
+ "objc2-core-audio",
+ "objc2-core-audio-types",
+ "objc2-core-foundation",
+]
+
+[[package]]
 name = "coreaudio-sys"
 version = "0.2.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3087,7 +5011,7 @@ checksum = "c4cadaea21e24c49c0c82116f2b465ae6a49d63c90e428b0f8d9ae1f638ac91f"
 dependencies = [
  "bitflags 2.11.1",
  "fontdb",
- "harfrust",
+ "harfrust 0.4.1",
  "linebender_resource_handle",
  "log",
  "rangemap",
@@ -3109,14 +5033,14 @@ version = "0.15.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "873dab07c8f743075e57f524c583985fbaf745602acbe916a01539364369a779"
 dependencies = [
- "alsa",
+ "alsa 0.9.1",
  "core-foundation-sys",
- "coreaudio-rs",
+ "coreaudio-rs 0.11.3",
  "dasp_sample",
  "jni 0.21.1",
  "js-sys",
  "libc",
- "mach2",
+ "mach2 0.4.3",
  "ndk 0.8.0",
  "ndk-context",
  "oboe",
@@ -3124,6 +5048,36 @@ dependencies = [
  "wasm-bindgen-futures",
  "web-sys",
  "windows 0.54.0",
+]
+
+[[package]]
+name = "cpal"
+version = "0.17.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5b1f9c7312f19fc2fa12fd7acaf38de54e8320ba10d1a02dcbe21038def51ccb"
+dependencies = [
+ "alsa 0.10.0",
+ "coreaudio-rs 0.13.0",
+ "dasp_sample",
+ "jni 0.21.1",
+ "js-sys",
+ "libc",
+ "mach2 0.5.0",
+ "ndk 0.9.0",
+ "ndk-context",
+ "num-derive 0.4.2",
+ "num-traits",
+ "objc2 0.6.4",
+ "objc2-audio-toolbox",
+ "objc2-avf-audio",
+ "objc2-core-audio",
+ "objc2-core-audio-types",
+ "objc2-core-foundation",
+ "objc2-foundation 0.3.2",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+ "windows 0.62.2",
 ]
 
 [[package]]
@@ -3283,6 +5237,17 @@ dependencies = [
  "block2 0.6.2",
  "libc",
  "objc2 0.6.4",
+]
+
+[[package]]
+name = "displaydoc"
+version = "0.2.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c6232dd377dcc64799954cbd3a9bb882e9cdc1308ccd87b1c098f1fb2eaf82a8"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.3",
 ]
 
 [[package]]
@@ -3655,6 +5620,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "font-types"
+version = "0.12.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "835ae9d781464a79026cde387f9cbc650c9a4909d7cf7e658b127e3c35d2f35d"
+dependencies = [
+ "bytemuck",
+]
+
+[[package]]
 name = "fontconfig-parser"
 version = "0.5.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3675,6 +5649,20 @@ dependencies = [
  "slotmap",
  "tinyvec",
  "ttf-parser",
+]
+
+[[package]]
+name = "fontique"
+version = "0.11.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6688bc1294fe7117d788937b6c53480169b29c566954af490830d4c09da9516a"
+dependencies = [
+ "hashbrown 0.17.0",
+ "linebender_resource_handle",
+ "memmap2",
+ "parlance",
+ "read-fonts 0.41.0",
+ "smallvec",
 ]
 
 [[package]]
@@ -3703,6 +5691,12 @@ name = "foreign-types-shared"
 version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "aa9a19cbb55df58761df49b23516a86d432839add4af60fc256da840f66ed35b"
+
+[[package]]
+name = "funty"
+version = "2.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e6d5a32815ae3f33302d95fdcb2ce17862f8c65363dcfd29360480ba1001fc9c"
 
 [[package]]
 name = "futures"
@@ -4030,6 +6024,21 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f70749695b063ecbf6b62949ccccde2e733ec3ecbbd71d467dca4e5c6c97cca0"
 
 [[package]]
+name = "glam"
+version = "0.33.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "37bfe73dc8ec21f54d181e5a60554327ec3f1c600c455a75ccbfc65d2106a6c4"
+dependencies = [
+ "approx",
+ "bytemuck",
+ "encase 0.12.0",
+ "libm",
+ "mint",
+ "rand 0.10.2",
+ "serde_core",
+]
+
+[[package]]
 name = "glamx"
 version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4037,9 +6046,22 @@ checksum = "375b4fa374a343fef990a18a6e0413d54bd990c6d7b8c7ada2d3c884275edea3"
 dependencies = [
  "approx",
  "glam 0.30.10",
- "nalgebra",
+ "nalgebra 0.34.2",
  "num-traits",
- "simba",
+ "simba 0.9.1",
+]
+
+[[package]]
+name = "glamx"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "28d74079318e3a077bd3d15faa90fde24fa37bb9f157f92f853e6019a15fd413"
+dependencies = [
+ "approx",
+ "glam 0.33.12",
+ "nalgebra 0.35.0",
+ "num-traits",
+ "simba 0.10.2",
 ]
 
 [[package]]
@@ -4065,6 +6087,18 @@ name = "glow"
 version = "0.16.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c5e5ea60d70410161c8bf5da3fdfeaa1c72ed2c15f8bbb9d19fe3a4fad085f08"
+dependencies = [
+ "js-sys",
+ "slotmap",
+ "wasm-bindgen",
+ "web-sys",
+]
+
+[[package]]
+name = "glow"
+version = "0.17.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "29038e1c483364cc6bb3cf78feee1816002e127c331a1eec55a4d202b9e1adb5"
 dependencies = [
  "js-sys",
  "slotmap",
@@ -4171,6 +6205,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "gpu-allocator"
+version = "0.28.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "51255ea7cfaadb6c5f1528d43e92a82acb2b96c43365989a28b2d44ee38f8795"
+dependencies = [
+ "ash 0.38.0+1.3.281",
+ "hashbrown 0.16.1",
+ "log",
+ "presser",
+ "thiserror 2.0.18",
+ "windows 0.62.2",
+]
+
+[[package]]
 name = "gpu-descriptor"
 version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4207,14 +6255,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "guillotiere"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6b17e70c989c36bad147b27a58d148c0741c51448aa5653436547323e524d0ab"
+dependencies = [
+ "euclid",
+]
+
+[[package]]
 name = "half"
 version = "2.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6ea2d84b969582b4b1864a92dc5d27cd2b77b622a8d79306834f1be5ba20d84b"
 dependencies = [
+ "bytemuck",
  "cfg-if",
  "crunchy",
  "num-traits",
+ "serde",
  "zerocopy",
 ]
 
@@ -4228,6 +6287,18 @@ dependencies = [
  "bytemuck",
  "core_maths",
  "read-fonts 0.36.0",
+ "smallvec",
+]
+
+[[package]]
+name = "harfrust"
+version = "0.12.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c03d949a14aa089bbb282f7dd76a498a7f684428e4257202efc119ec010376f9"
+dependencies = [
+ "bitflags 2.11.1",
+ "bytemuck",
+ "read-fonts 0.41.0",
  "smallvec",
 ]
 
@@ -4278,6 +6349,9 @@ name = "hashbrown"
 version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4f467dd6dccf739c208452f8014c75c18bb8301b050ad1cfb27153803edb0f51"
+dependencies = [
+ "foldhash 0.2.0",
+]
 
 [[package]]
 name = "hassle-rs"
@@ -4339,10 +6413,150 @@ dependencies = [
 ]
 
 [[package]]
+name = "hexasphere"
+version = "19.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "163385eff5a0cf606ebe2c10b3a44ab02f4306e83fbd068a64f5e1d72a3049ac"
+dependencies = [
+ "constgebra",
+ "glam 0.33.12",
+ "tinyvec",
+]
+
+[[package]]
 name = "hexf-parse"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dfa686283ad6dd069f105e5ab091b04c62850d3e4cf5d67debad1933f55023df"
+
+[[package]]
+name = "icu_collections"
+version = "2.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fe090a42a0d3140fed8c63263ed1fecc02422cb2f4bfe55cd8de2de1b8e105dd"
+dependencies = [
+ "displaydoc",
+ "potential_utf",
+ "utf8_iter",
+ "yoke",
+ "zerofrom",
+ "zerovec",
+]
+
+[[package]]
+name = "icu_locale_core"
+version = "2.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "25d29b57c17c6528d0dc4c2141cfa2d08200465acb537a3909c8b9b8a4a984c0"
+dependencies = [
+ "displaydoc",
+ "litemap",
+ "serde",
+ "tinystr",
+ "writeable",
+ "zerovec",
+]
+
+[[package]]
+name = "icu_locale_fallback"
+version = "2.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "406e9ae5b95d8aa37db6293405931b766a6172d1848daee22d70eb44aa78a43c"
+dependencies = [
+ "icu_locale_core",
+ "icu_locale_fallback_data",
+ "icu_provider",
+ "potential_utf",
+ "tinystr",
+ "zerovec",
+]
+
+[[package]]
+name = "icu_locale_fallback_data"
+version = "2.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3632ebbd0c5c3637ba1a40bdf8288f2cb9d2268e73441a69d5fc73d7cfbaa87c"
+
+[[package]]
+name = "icu_normalizer"
+version = "2.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "404a3b8c486f205c87fe7f23ab6894d84a4ad76d6e4671ae1981ba7def87c599"
+dependencies = [
+ "icu_collections",
+ "icu_normalizer_data",
+ "icu_properties",
+ "icu_provider",
+ "smallvec",
+ "zerovec",
+]
+
+[[package]]
+name = "icu_normalizer_data"
+version = "2.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "20f0088bfb7441f7a37fa0c9e20cb1e9cba1cac6b9ce8cd2a6dc44294f8e8cbc"
+
+[[package]]
+name = "icu_properties"
+version = "2.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2ea83d991c56158f7cf898bf86436c1dfe7c07ee82fe88951f2695c9f37a379f"
+dependencies = [
+ "displaydoc",
+ "icu_collections",
+ "icu_locale_core",
+ "icu_properties_data",
+ "icu_provider",
+ "zerotrie",
+ "zerovec",
+]
+
+[[package]]
+name = "icu_properties_data"
+version = "2.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b98f29af82d02b163fe50161388350e743bb3107cc8e8c2f7314cb505faddfcf"
+
+[[package]]
+name = "icu_provider"
+version = "2.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "413099315636c588ee8f011190b329b971a09a8fae9d157e01dcae8379468514"
+dependencies = [
+ "displaydoc",
+ "icu_locale_core",
+ "serde",
+ "stable_deref_trait",
+ "writeable",
+ "yoke",
+ "zerofrom",
+ "zerotrie",
+ "zerovec",
+]
+
+[[package]]
+name = "icu_segmenter"
+version = "2.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "61b195dc605f81aa181bec9b3bd14e26cc71b903e4644f6af578ca9772c7a710"
+dependencies = [
+ "icu_collections",
+ "icu_locale_fallback",
+ "icu_provider",
+ "icu_segmenter_data",
+ "potential_utf",
+ "smallvec",
+ "utf8_iter",
+ "zerotrie",
+ "zerovec",
+]
+
+[[package]]
+name = "icu_segmenter_data"
+version = "2.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "913a7d294ad056474749152107309fdee3ec17d2482d1ab70fdc61a81c64b9a3"
 
 [[package]]
 name = "id-arena"
@@ -4423,6 +6637,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "is_terminal_polyfill"
+version = "1.70.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695"
+
+[[package]]
 name = "itertools"
 version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4436,6 +6656,15 @@ name = "itertools"
 version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2b192c782037fadd9cfa75548310488aabdbf3d2da73885b31bd0abd03351285"
+dependencies = [
+ "either",
+]
+
+[[package]]
+name = "itertools"
+version = "0.15.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8b4baf93f58d4425749ca49a51c50ebab072c5df6994d08fed93541c331481dc"
 dependencies = [
  "either",
 ]
@@ -4532,13 +6761,12 @@ dependencies = [
 
 [[package]]
 name = "js-sys"
-version = "0.3.95"
+version = "0.3.107"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2964e92d1d9dc3364cae4d718d93f227e3abb088e747d92e0395bfdedf1c12ca"
+checksum = "8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a"
 dependencies = [
  "cfg-if",
  "futures-util",
- "once_cell",
  "wasm-bindgen",
 ]
 
@@ -4566,14 +6794,31 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6e7f96b236a2d8b1ecebcd0e4e81462405392699e261f852cf930ea150f15abd"
 dependencies = [
  "atomic-arena",
- "cpal",
+ "cpal 0.15.3",
  "glam 0.30.10",
  "mint",
  "paste",
  "rtrb",
  "send_wrapper",
  "symphonia",
- "triple_buffer",
+ "triple_buffer 8.1.1",
+]
+
+[[package]]
+name = "kira"
+version = "0.12.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "065632c16b39f4c00bc5514de0698474d1b6c36120743a154c78ca27ffc1ffe1"
+dependencies = [
+ "atomic-arena",
+ "cpal 0.17.1",
+ "glam 0.33.12",
+ "mint",
+ "pastey",
+ "rtrb",
+ "send_wrapper",
+ "symphonia",
+ "triple_buffer 9.0.1",
 ]
 
 [[package]]
@@ -4583,6 +6828,24 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ff7f53bdf698e7aa7ec916411bbdc8078135da11b66db5182675b2227f6c0d07"
 dependencies = [
  "bitflags 2.11.1",
+]
+
+[[package]]
+name = "ktx2"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1d50be8a24c37debdf3170be6ca396d5b5b165f37f94837891adac735ca416b8"
+dependencies = [
+ "bitflags 2.11.1",
+]
+
+[[package]]
+name = "lalrpop-util"
+version = "0.23.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "364b49d1c98c07972e16fe1346463becc08bcd663da04e6e37ab1bea068dce6a"
+dependencies = [
+ "regex-automata",
 ]
 
 [[package]]
@@ -4601,17 +6864,17 @@ checksum = "09edd9e8b54e49e587e4f6295a7d29c3ea94d469cb40ab8ca70b288248a81db2"
 name = "legend_of_mierda_3"
 version = "0.1.0"
 dependencies = [
- "bevy",
+ "bevy 0.18.1",
  "bevy-inspector-egui",
  "bevy-scene-hook",
- "bevy_asset_loader",
- "bevy_defer",
- "bevy_ecs_ldtk",
- "bevy_kira_audio",
- "bevy_obj",
+ "bevy_asset_loader 0.26.0",
+ "bevy_defer 0.17.0",
+ "bevy_ecs_ldtk 0.14.0",
+ "bevy_kira_audio 0.25.0",
+ "bevy_obj 0.18.3",
  "bevy_particle_systems",
- "bevy_rapier2d",
- "bevy_tweening",
+ "bevy_rapier2d 0.34.0",
+ "bevy_tweening 0.15.0",
  "lom_assets",
  "lom_audio",
  "lom_cutscene",
@@ -4632,6 +6895,72 @@ dependencies = [
  "byteorder",
  "ogg",
  "tinyvec",
+]
+
+[[package]]
+name = "lexical"
+version = "7.0.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1bc8a009b2ff1f419ccc62706f04fe0ca6e67b37460513964a3dfdb919bb37d6"
+dependencies = [
+ "lexical-core",
+]
+
+[[package]]
+name = "lexical-core"
+version = "1.0.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7d8d125a277f807e55a77304455eb7b1cb52f2b18c143b60e766c120bd64a594"
+dependencies = [
+ "lexical-parse-float",
+ "lexical-parse-integer",
+ "lexical-util",
+ "lexical-write-float",
+ "lexical-write-integer",
+]
+
+[[package]]
+name = "lexical-parse-float"
+version = "1.0.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "52a9f232fbd6f550bc0137dcb5f99ab674071ac2d690ac69704593cb4abbea56"
+dependencies = [
+ "lexical-parse-integer",
+ "lexical-util",
+]
+
+[[package]]
+name = "lexical-parse-integer"
+version = "1.0.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9a7a039f8fb9c19c996cd7b2fcce303c1b2874fe1aca544edc85c4a5f8489b34"
+dependencies = [
+ "lexical-util",
+]
+
+[[package]]
+name = "lexical-util"
+version = "1.0.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2604dd126bb14f13fb5d1bd6a66155079cb9fa655b37f875b3a742c705dbed17"
+
+[[package]]
+name = "lexical-write-float"
+version = "1.0.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "50c438c87c013188d415fbabbb1dceb44249ab81664efbd31b14ae55dabb6361"
+dependencies = [
+ "lexical-util",
+ "lexical-write-integer",
+]
+
+[[package]]
+name = "lexical-write-integer"
+version = "1.0.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "409851a618475d2d5796377cad353802345cba92c867d9fbcde9cf4eac4e14df"
+dependencies = [
+ "lexical-util",
 ]
 
 [[package]]
@@ -4707,6 +7036,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
 
 [[package]]
+name = "litemap"
+version = "0.8.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "47d9d19d1d6efa0109d2f65ff4c85cddd50bd572e5a00127ab10987290bcefae"
+
+[[package]]
 name = "litrs"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4728,12 +7063,44 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897"
 
 [[package]]
+name = "logos"
+version = "0.16.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "eb2c55a318a87600ea870ff8c2012148b44bf18b74fad48d0f835c38c7d07c5f"
+dependencies = [
+ "logos-derive",
+]
+
+[[package]]
+name = "logos-codegen"
+version = "0.16.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "58b3ffaa284e1350d017a57d04ada118c4583cf260c8fb01e0fe28a2e9cf8970"
+dependencies = [
+ "fnv",
+ "proc-macro2",
+ "quote",
+ "regex-automata",
+ "regex-syntax",
+ "syn 2.0.117",
+]
+
+[[package]]
+name = "logos-derive"
+version = "0.16.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "52d3a9855747c17eaf4383823f135220716ab49bea5fbea7dd42cc9a92f8aa31"
+dependencies = [
+ "logos-codegen",
+]
+
+[[package]]
 name = "lom_assets"
 version = "0.2.0"
 dependencies = [
- "bevy",
- "bevy_asset_loader",
- "bevy_kira_audio",
+ "bevy 0.20.1",
+ "bevy_asset_loader 0.28.1",
+ "bevy_kira_audio 0.27.1",
  "lom_game",
 ]
 
@@ -4741,8 +7108,8 @@ dependencies = [
 name = "lom_audio"
 version = "0.2.0"
 dependencies = [
- "bevy",
- "bevy_kira_audio",
+ "bevy 0.20.1",
+ "bevy_kira_audio 0.27.1",
  "lom_assets",
  "lom_game",
 ]
@@ -4751,7 +7118,7 @@ dependencies = [
 name = "lom_cutscene"
 version = "0.2.0"
 dependencies = [
- "bevy",
+ "bevy 0.20.1",
  "lom_assets",
  "lom_game",
 ]
@@ -4760,8 +7127,8 @@ dependencies = [
 name = "lom_dialogue"
 version = "0.0.1"
 dependencies = [
- "bevy",
- "bevy_kira_audio",
+ "bevy 0.20.1",
+ "bevy_kira_audio 0.27.1",
  "lom_assets",
  "lom_game",
 ]
@@ -4770,15 +7137,15 @@ dependencies = [
 name = "lom_entities"
 version = "0.2.0"
 dependencies = [
- "bevy",
- "bevy_color 0.18.1",
- "bevy_defer",
- "bevy_ecs 0.18.1",
- "bevy_ecs_ldtk",
- "bevy_kira_audio",
- "bevy_obj",
- "bevy_rapier2d",
- "bevy_tweening",
+ "bevy 0.20.1",
+ "bevy_color 0.20.1",
+ "bevy_defer 0.20.0",
+ "bevy_ecs 0.20.1",
+ "bevy_ecs_ldtk 0.16.0",
+ "bevy_kira_audio 0.27.1",
+ "bevy_obj 0.20.0",
+ "bevy_rapier2d 0.37.0",
+ "bevy_tweening 0.17.0",
  "lom_assets",
  "lom_dialogue",
  "lom_game",
@@ -4791,16 +7158,16 @@ dependencies = [
 name = "lom_game"
 version = "0.2.0"
 dependencies = [
- "bevy",
+ "bevy 0.20.1",
 ]
 
 [[package]]
 name = "lom_ldtk"
 version = "0.2.0"
 dependencies = [
- "bevy",
- "bevy_ecs_ldtk",
- "bevy_rapier2d",
+ "bevy 0.20.1",
+ "bevy_ecs_ldtk 0.16.0",
+ "bevy_rapier2d 0.37.0",
  "lom_assets",
  "lom_game",
  "rand 0.10.2",
@@ -4810,7 +7177,7 @@ dependencies = [
 name = "lom_splashscreen"
 version = "0.2.0"
 dependencies = [
- "bevy",
+ "bevy 0.20.1",
  "lom_assets",
  "lom_game",
 ]
@@ -4819,8 +7186,8 @@ dependencies = [
 name = "lom_ui"
 version = "0.2.0"
 dependencies = [
- "bevy",
- "bevy_color 0.18.1",
+ "bevy 0.20.1",
+ "bevy_color 0.20.1",
  "lom_assets",
  "lom_game",
 ]
@@ -4830,6 +7197,15 @@ name = "mach2"
 version = "0.4.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d640282b302c0bb0a2a8e0233ead9035e3bed871f0b7e81fe4a1ec829765db44"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "mach2"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6a1b95cd5421ec55b445b5ae102f5ea0e768de1f82bd3001e11f426c269c3aea"
 dependencies = [
  "libc",
 ]
@@ -4940,6 +7316,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "mutants"
+version = "0.0.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bc0287524726960e07b119cebd01678f852f147742ae0d925e6a520dca956126"
+
+[[package]]
 name = "naga"
 version = "0.20.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4955,7 +7337,7 @@ dependencies = [
  "num-traits",
  "pp-rs",
  "rustc-hash 1.1.0",
- "spirv",
+ "spirv 0.3.0+sdk-1.3.268.0",
  "termcolor",
  "thiserror 1.0.69",
  "unicode-xid",
@@ -4971,7 +7353,7 @@ dependencies = [
  "bit-set 0.8.0",
  "bitflags 2.11.1",
  "cfg-if",
- "cfg_aliases 0.2.1",
+ "cfg_aliases 0.2.2",
  "codespan-reporting 0.12.0",
  "half",
  "hashbrown 0.16.1",
@@ -4983,9 +7365,48 @@ dependencies = [
  "once_cell",
  "pp-rs",
  "rustc-hash 1.1.0",
- "spirv",
+ "spirv 0.3.0+sdk-1.3.268.0",
  "thiserror 2.0.18",
  "unicode-ident",
+]
+
+[[package]]
+name = "naga"
+version = "30.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a616d2fb8c89516ac2723a581f69d6c18576046bed761bd6b305e5618e6ae130"
+dependencies = [
+ "arrayvec",
+ "bit-set 0.10.0",
+ "bitflags 2.11.1",
+ "cfg-if",
+ "cfg_aliases 0.2.2",
+ "codespan-reporting 0.13.1",
+ "half",
+ "hashbrown 0.17.0",
+ "indexmap",
+ "libm",
+ "log",
+ "naga-types",
+ "num-traits",
+ "once_cell",
+ "rustc-hash 1.1.0",
+ "spirv 0.4.0+sdk-1.4.341.0",
+ "thiserror 2.0.18",
+ "unicode-ident",
+]
+
+[[package]]
+name = "naga-types"
+version = "30.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "590afbf58a6f4f62873cd5cff4468061844bafa1cdf399cc954537c22d768d49"
+dependencies = [
+ "hashbrown 0.17.0",
+ "indexmap",
+ "rustc-hash 1.1.0",
+ "serde",
+ "thiserror 2.0.18",
 ]
 
 [[package]]
@@ -5055,7 +7476,27 @@ dependencies = [
  "num-complex",
  "num-rational",
  "num-traits",
- "simba",
+ "simba 0.9.1",
+ "typenum",
+]
+
+[[package]]
+name = "nalgebra"
+version = "0.35.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "adc43a60c217b0c6ff46e47f26911015ad8d2e5a8be1af668c67e370d99a4346"
+dependencies = [
+ "approx",
+ "glam 0.30.10",
+ "glam 0.31.1",
+ "glam 0.32.1",
+ "glam 0.33.12",
+ "matrixmultiply",
+ "nalgebra-macros",
+ "num-complex",
+ "num-rational",
+ "num-traits",
+ "simba 0.10.2",
  "typenum",
 ]
 
@@ -5131,7 +7572,7 @@ checksum = "74523f3a35e05aba87a1d978330aef40f67b0304ac79c1c00b294c9830543db6"
 dependencies = [
  "bitflags 2.11.1",
  "cfg-if",
- "cfg_aliases 0.2.1",
+ "cfg_aliases 0.2.2",
  "libc",
 ]
 
@@ -5143,7 +7584,7 @@ checksum = "5d6d0705320c1e6ba1d912b5e37cf18071b6c2e9b7fa8215a1e8a7651966f5d3"
 dependencies = [
  "bitflags 2.11.1",
  "cfg-if",
- "cfg_aliases 0.2.1",
+ "cfg_aliases 0.2.2",
  "libc",
 ]
 
@@ -5161,6 +7602,15 @@ checksum = "d273983c5a657a70a3e8f2a01329822f3b8c8172b73826411a55751e404a0a4a"
 dependencies = [
  "memchr",
  "minimal-lexical",
+]
+
+[[package]]
+name = "nom"
+version = "8.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "df9761775871bdef83bee530e60050f7e54b1105350d6884eb0fb4f46c2f9405"
+dependencies = [
+ "memchr",
 ]
 
 [[package]]
@@ -5224,6 +7674,17 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.117",
+]
+
+[[package]]
+name = "num-derive"
+version = "0.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e4e98dc3b890f6c23a0f9d3d491a2823d0dea0fa656302a13dd225fa924112a8"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.3",
 ]
 
 [[package]]
@@ -5325,7 +7786,7 @@ dependencies = [
  "objc2-core-data",
  "objc2-core-image",
  "objc2-foundation 0.2.2",
- "objc2-quartz-core",
+ "objc2-quartz-core 0.2.2",
 ]
 
 [[package]]
@@ -5337,6 +7798,31 @@ dependencies = [
  "bitflags 2.11.1",
  "objc2 0.6.4",
  "objc2-core-graphics",
+ "objc2-foundation 0.3.2",
+]
+
+[[package]]
+name = "objc2-audio-toolbox"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6948501a91121d6399b79abaa33a8aa4ea7857fe019f341b8c23ad6e81b79b08"
+dependencies = [
+ "bitflags 2.11.1",
+ "libc",
+ "objc2 0.6.4",
+ "objc2-core-audio",
+ "objc2-core-audio-types",
+ "objc2-core-foundation",
+ "objc2-foundation 0.3.2",
+]
+
+[[package]]
+name = "objc2-avf-audio"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "13a380031deed8e99db00065c45937da434ca987c034e13b87e4441f9e4090be"
+dependencies = [
+ "objc2 0.6.4",
  "objc2-foundation 0.3.2",
 ]
 
@@ -5365,6 +7851,29 @@ dependencies = [
 ]
 
 [[package]]
+name = "objc2-core-audio"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e1eebcea8b0dbff5f7c8504f3107c68fc061a3eb44932051c8cf8a68d969c3b2"
+dependencies = [
+ "dispatch2",
+ "objc2 0.6.4",
+ "objc2-core-audio-types",
+ "objc2-core-foundation",
+ "objc2-foundation 0.3.2",
+]
+
+[[package]]
+name = "objc2-core-audio-types"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5a89f2ec274a0cf4a32642b2991e8b351a404d290da87bb6a9a9d8632490bd1c"
+dependencies = [
+ "bitflags 2.11.1",
+ "objc2 0.6.4",
+]
+
+[[package]]
 name = "objc2-core-data"
 version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5383,7 +7892,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2a180dd8642fa45cdb7dd721cd4c11b1cadd4929ce112ebd8b9f5803cc79d536"
 dependencies = [
  "bitflags 2.11.1",
+ "block2 0.6.2",
  "dispatch2",
+ "libc",
  "objc2 0.6.4",
 ]
 
@@ -5409,7 +7920,7 @@ dependencies = [
  "block2 0.5.1",
  "objc2 0.5.2",
  "objc2-foundation 0.2.2",
- "objc2-metal",
+ "objc2-metal 0.2.2",
 ]
 
 [[package]]
@@ -5450,6 +7961,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e3e0adef53c21f888deb4fa59fc59f7eb17404926ee8a6f59f5df0fd7f9f3272"
 dependencies = [
  "bitflags 2.11.1",
+ "block2 0.6.2",
+ "libc",
  "objc2 0.6.4",
  "objc2-core-foundation",
 ]
@@ -5501,6 +8014,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "objc2-metal"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a0125f776a10d00af4152d74616409f0d4a2053a6f57fa5b7d6aa2854ac04794"
+dependencies = [
+ "bitflags 2.11.1",
+ "block2 0.6.2",
+ "objc2 0.6.4",
+ "objc2-foundation 0.3.2",
+]
+
+[[package]]
 name = "objc2-quartz-core"
 version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5510,7 +8035,21 @@ dependencies = [
  "block2 0.5.1",
  "objc2 0.5.2",
  "objc2-foundation 0.2.2",
- "objc2-metal",
+ "objc2-metal 0.2.2",
+]
+
+[[package]]
+name = "objc2-quartz-core"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "96c1358452b371bf9f104e21ec536d37a650eb10f7ee379fff67d2e08d537f1f"
+dependencies = [
+ "bitflags 2.11.1",
+ "objc2 0.6.4",
+ "objc2-core-foundation",
+ "objc2-core-graphics",
+ "objc2-foundation 0.3.2",
+ "objc2-metal 0.3.2",
 ]
 
 [[package]]
@@ -5538,7 +8077,7 @@ dependencies = [
  "objc2-core-location",
  "objc2-foundation 0.2.2",
  "objc2-link-presentation",
- "objc2-quartz-core",
+ "objc2-quartz-core 0.2.2",
  "objc2-symbols",
  "objc2-uniform-type-identifiers",
  "objc2-user-notifications",
@@ -5577,7 +8116,7 @@ dependencies = [
  "jni 0.21.1",
  "ndk 0.8.0",
  "ndk-context",
- "num-derive",
+ "num-derive 0.4.2",
  "num-traits",
  "oboe-sys",
 ]
@@ -5617,6 +8156,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
+name = "once_cell_polyfill"
+version = "1.70.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
+
+[[package]]
 name = "opener"
 version = "0.8.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5644,6 +8189,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b7d950ca161dc355eaf28f82b11345ed76c6e1f6eb1f4f4479e0323b9e2fbd0e"
 dependencies = [
  "num-traits",
+]
+
+[[package]]
+name = "os_pipe"
+version = "1.2.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7d8fae84b431384b68627d0f9b3b1245fcf9f46f6c0e3dc902e9dce64edd1967"
+dependencies = [
+ "libc",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -5685,6 +8240,39 @@ dependencies = [
 ]
 
 [[package]]
+name = "parlance"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "73072a9470554c8e794778acece2312661218aaabb635600957d952cf01c716e"
+
+[[package]]
+name = "parley"
+version = "0.11.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "22d2ff88bd3f7d68d1d9b09c7e6209f9a8e8c05088295140a2bcf2e9b17038c5"
+dependencies = [
+ "fontique",
+ "harfrust 0.12.0",
+ "hashbrown 0.17.0",
+ "icu_normalizer",
+ "icu_properties",
+ "icu_segmenter",
+ "linebender_resource_handle",
+ "parlance",
+ "parley_data",
+ "skrifa 0.44.0",
+]
+
+[[package]]
+name = "parley_data"
+version = "0.11.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1567535334d6ba2d3cde19221ba9a7bd0fabb3cbd99046ddfb10ae061cfcc889"
+dependencies = [
+ "icu_properties",
+]
+
+[[package]]
 name = "parry2d"
 version = "0.26.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5697,13 +8285,39 @@ dependencies = [
  "either",
  "ena",
  "foldhash 0.2.0",
- "glamx",
+ "glamx 0.1.3",
  "hashbrown 0.16.1",
  "log",
- "num-derive",
+ "num-derive 0.4.2",
  "num-traits",
  "ordered-float",
- "simba",
+ "simba 0.9.1",
+ "slab",
+ "smallvec",
+ "spade",
+ "thiserror 2.0.18",
+]
+
+[[package]]
+name = "parry2d"
+version = "0.31.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fe1ba500175e957aaa27ddc92290ec8ff503d73331365443660816d6302e2a31"
+dependencies = [
+ "approx",
+ "arrayvec",
+ "bitflags 2.11.1",
+ "downcast-rs 2.0.2",
+ "either",
+ "ena",
+ "foldhash 0.2.0",
+ "glamx 0.3.1",
+ "hashbrown 0.17.0",
+ "log",
+ "num-derive 0.5.1",
+ "num-traits",
+ "ordered-float",
+ "simba 0.10.2",
  "slab",
  "smallvec",
  "spade",
@@ -5715,6 +8329,12 @@ name = "paste"
 version = "1.0.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
+
+[[package]]
+name = "pastey"
+version = "0.2.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2ee67f1008b1ba2321834326597b8e186293b049a023cdef258527550b9935b4"
 
 [[package]]
 name = "path-slash"
@@ -5840,6 +8460,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a106d1259c23fac8e543272398ae0e3c0b8d33c88ed73d0cc71b0f1d902618"
 dependencies = [
  "portable-atomic",
+]
+
+[[package]]
+name = "potential_utf"
+version = "0.1.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d83eb9bc6d8e5cf568e7a1101d60ee05e81ed50ea106026f3d18deeb046d7661"
+dependencies = [
+ "serde_core",
+ "writeable",
+ "zerovec",
 ]
 
 [[package]]
@@ -5986,6 +8617,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
 
 [[package]]
+name = "radium"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dc33ff2d4973d518d823d61aa239014831e521c75da58e3df4840d3f47749d09"
+
+[[package]]
 name = "radsort"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6078,6 +8715,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "rand_distr"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4d431c2703ccf129de4d45253c03f49ebb22b97d6ad79ee3ecfc7e3f4862c1d8"
+dependencies = [
+ "num-traits",
+ "rand 0.10.2",
+]
+
+[[package]]
 name = "range-alloc"
 version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6100,20 +8747,42 @@ dependencies = [
  "bit-vec 0.8.0",
  "bitflags 2.11.1",
  "downcast-rs 2.0.2",
- "glamx",
+ "glamx 0.1.3",
  "log",
- "nalgebra",
- "num-derive",
+ "nalgebra 0.34.2",
+ "num-derive 0.4.2",
  "num-traits",
  "ordered-float",
- "parry2d",
+ "parry2d 0.26.1",
  "profiling",
  "rustc-hash 2.1.2",
- "simba",
+ "simba 0.9.1",
  "static_assertions",
  "thiserror 2.0.18",
  "vec_map",
- "wide",
+ "wide 0.7.33",
+]
+
+[[package]]
+name = "rapier2d"
+version = "0.36.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b73d84c8e78f4fbd46fb5c800bbdb15cad6ef2bd517de6a4d31fe60edd838f8d"
+dependencies = [
+ "approx",
+ "arrayvec",
+ "bitflags 2.11.1",
+ "glamx 0.3.1",
+ "log",
+ "nalgebra 0.35.0",
+ "num-traits",
+ "parry2d 0.31.1",
+ "profiling",
+ "serde",
+ "simba 0.10.2",
+ "static_assertions",
+ "thiserror 2.0.18",
+ "wide 1.7.1",
 ]
 
 [[package]]
@@ -6121,6 +8790,18 @@ name = "raw-window-handle"
 version = "0.6.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "20675572f6f24e9e76ef639bc5552774ed45f1c30e2951e1e99c59888861c539"
+
+[[package]]
+name = "raw-window-metal"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "40d213455a5f1dc59214213c7330e074ddf8114c9a42411eb890c767357ce135"
+dependencies = [
+ "objc2 0.6.4",
+ "objc2-core-foundation",
+ "objc2-foundation 0.3.2",
+ "objc2-quartz-core 0.3.2",
+]
 
 [[package]]
 name = "rawpointer"
@@ -6147,6 +8828,17 @@ checksum = "7b634fabf032fab15307ffd272149b622260f55974d9fad689292a5d33df02e5"
 dependencies = [
  "bytemuck",
  "font-types 0.11.3",
+]
+
+[[package]]
+name = "read-fonts"
+version = "0.41.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "046a7d674daf459825b32f5062056d6882db0d2f5a479fbd76ccfc870ac18709"
+dependencies = [
+ "bytemuck",
+ "font-types 0.12.7",
+ "once_cell",
 ]
 
 [[package]]
@@ -6249,8 +8941,22 @@ version = "0.20.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e7ceb6607dd738c99bc8cb28eff249b7cd5c8ec88b9db96c0608c1480d140fb1"
 dependencies = [
- "cpal",
+ "cpal 0.15.3",
  "lewton",
+]
+
+[[package]]
+name = "rodio"
+version = "0.22.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d0a536bb79db59098ef71a4dd4246c02eb87b316deceb1b68e0cde7167ec01eb"
+dependencies = [
+ "cpal 0.17.1",
+ "dasp_sample",
+ "lewton",
+ "num-rational",
+ "thiserror 2.0.18",
+ "tracing",
 ]
 
 [[package]]
@@ -6354,10 +9060,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "ruzstd"
+version = "0.9.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "69e4ce4a039f42bf25920b95667e4d789e98749ab11bbb8d2c2936f788421bb5"
+dependencies = [
+ "twox-hash",
+]
+
+[[package]]
 name = "safe_arch"
 version = "0.7.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "96b02de82ddbe1b636e6170c21be622223aea188ef2e139be0a5b219ec215323"
+dependencies = [
+ "bytemuck",
+]
+
+[[package]]
+name = "safe_arch"
+version = "1.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "42c6efa15875e6ecb39ca61fb0b0c1a40b84fac5a5ffe71eef7d1000c8eb3f5f"
 dependencies = [
  "bytemuck",
 ]
@@ -6464,6 +9188,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "serde_spanned"
+version = "1.1.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9c187e0a369471c550af028cba56d4f4fa2a489ad28151ae95a4d340a2a8b782"
+dependencies = [
+ "serde_core",
+]
+
+[[package]]
 name = "sharded-slab"
 version = "0.1.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6488,7 +9221,19 @@ dependencies = [
  "num-complex",
  "num-traits",
  "paste",
- "wide",
+ "wide 0.7.33",
+]
+
+[[package]]
+name = "simba"
+version = "0.10.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f1a7200d82ff1c7b4235efd12f11e2537a402c91cf83a5cb97ce80eef787fde7"
+dependencies = [
+ "approx",
+ "num-complex",
+ "num-traits",
+ "wide 1.7.1",
 ]
 
 [[package]]
@@ -6531,6 +9276,16 @@ checksum = "7fbdfe3d2475fbd7ddd1f3e5cf8288a30eb3e5f95832829570cd88115a7434ac"
 dependencies = [
  "bytemuck",
  "read-fonts 0.37.0",
+]
+
+[[package]]
+name = "skrifa"
+version = "0.44.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "819ab7d62b1d3e72d9d9dea5650bac30424f9111364bb94928dbf5ecad1baa68"
+dependencies = [
+ "bytemuck",
+ "read-fonts 0.41.0",
 ]
 
 [[package]]
@@ -6610,10 +9365,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "spin"
+version = "0.12.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0134f9043ed38b087ac4f7d4af44c79e2c9e5094421fe3164f435ce585953b10"
+dependencies = [
+ "portable-atomic",
+]
+
+[[package]]
 name = "spirv"
 version = "0.3.0+sdk-1.3.268.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "eda41003dc44290527a59b13432d4a0379379fa074b70174882adfbdfd917844"
+dependencies = [
+ "bitflags 2.11.1",
+]
+
+[[package]]
+name = "spirv"
+version = "0.4.0+sdk-1.4.341.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d9571ea910ebd84c86af4b3ed27f9dbdc6ad06f17c5f96146b2b671e2976744f"
 dependencies = [
  "bitflags 2.11.1",
 ]
@@ -6780,6 +9553,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "synstructure"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "901704edd0dfe137f1987838ee4f259e4e063c31371bdb423f7ae38ec6f77f02"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.3",
+]
+
+[[package]]
 name = "sys-locale"
 version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6803,6 +9587,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "sysinfo"
+version = "0.39.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d2071df9448915b71c4fe6d25deaf1c22f12bd234f01540b77312bb8e41361e6"
+dependencies = [
+ "libc",
+ "memchr",
+ "ntapi",
+ "objc2-core-foundation",
+ "objc2-io-kit",
+ "windows 0.62.2",
+]
+
+[[package]]
 name = "taffy"
 version = "0.9.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6813,6 +9611,24 @@ dependencies = [
  "serde",
  "slotmap",
 ]
+
+[[package]]
+name = "taffy"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "639627c87f43b9181c811f40a6296409e093a17bc761214cba3c15df74f86b99"
+dependencies = [
+ "arrayvec",
+ "serde",
+ "slotmap",
+ "smallvec",
+]
+
+[[package]]
+name = "tap"
+version = "1.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "55937e1799185b12863d447f42597ed69d9928686b8d88a1df17376a097d8369"
 
 [[package]]
 name = "termcolor"
@@ -6912,6 +9728,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "tinystr"
+version = "0.8.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "abc840c238154d58f9e86b2792261edfde565a17696e1cda1a449de27979801a"
+dependencies = [
+ "displaydoc",
+ "serde_core",
+ "zerovec",
+]
+
+[[package]]
 name = "tinyvec"
 version = "1.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6925,6 +9752,30 @@ name = "tinyvec_macros"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1f3ccbac311fea05f86f61904b462b55fb3df8837a366dfc601a0161d0532f20"
+
+[[package]]
+name = "tokio"
+version = "1.54.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3"
+dependencies = [
+ "pin-project-lite",
+]
+
+[[package]]
+name = "toml"
+version = "1.2.1+spec-1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d5755c51863cdac711f1956baf8eb9588e060755f7d3c4c979e70ea1e1f32cd7"
+dependencies = [
+ "indexmap",
+ "serde_core",
+ "serde_spanned",
+ "toml_datetime 1.1.3+spec-1.1.0",
+ "toml_parser",
+ "toml_writer",
+ "winnow 1.0.1",
+]
 
 [[package]]
 name = "toml_datetime"
@@ -6943,9 +9794,9 @@ dependencies = [
 
 [[package]]
 name = "toml_datetime"
-version = "1.1.1+spec-1.1.0"
+version = "1.1.3+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3165f65f62e28e0115a00b2ebdd37eb6f3b641855f9d636d3cd4103767159ad7"
+checksum = "173f25c883cd2176a2d8212155638c0a60d484a9d84546d270866f40f56b6e49"
 dependencies = [
  "serde_core",
 ]
@@ -6980,19 +9831,25 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0b59c4d22ed448339746c59b905d24568fcbb3ab65a500494f7b8c3e97739f2b"
 dependencies = [
  "indexmap",
- "toml_datetime 1.1.1+spec-1.1.0",
+ "toml_datetime 1.1.3+spec-1.1.0",
  "toml_parser",
  "winnow 1.0.1",
 ]
 
 [[package]]
 name = "toml_parser"
-version = "1.1.2+spec-1.1.0"
+version = "1.1.5+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a2abe9b86193656635d2411dc43050282ca48aa31c2451210f4202550afb7526"
+checksum = "baa693a8032d7e1cada7d0041e96126df243179ff061456783ac7f12bda4744c"
 dependencies = [
  "winnow 1.0.1",
 ]
+
+[[package]]
+name = "toml_writer"
+version = "1.2.0+spec-1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "009dbb7700f11c55ef83aebbe4c0e9cf1f1ac0844bd8d6f00dc38f302026e13a"
 
 [[package]]
 name = "tracing"
@@ -7079,10 +9936,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "tree_magic_mini"
+version = "3.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b8765b90061cba6c22b5831f675da109ae5561588290f9fa2317adab2714d5a6"
+dependencies = [
+ "memchr",
+ "nom 8.0.0",
+ "petgraph 0.8.3",
+]
+
+[[package]]
 name = "triple_buffer"
 version = "8.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "420466259f9fa5decc654c490b9ab538400e5420df8237f84ecbe20368bcf72b"
+dependencies = [
+ "crossbeam-utils",
+]
+
+[[package]]
+name = "triple_buffer"
+version = "9.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5ebd806b3ef7a896384cf1e718e7c010e49a80394df74f94a67f6a3037a5749c"
 dependencies = [
  "crossbeam-utils",
 ]
@@ -7180,6 +10057,38 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ebc1c04c71510c7f702b52b7c350734c9ff1295c464a03335b00bb84fc54f853"
 
 [[package]]
+name = "unsynn"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "501a7adf1a4bd9951501e5c66621e972ef8874d787628b7f90e64f936ef7ec0a"
+dependencies = [
+ "mutants",
+ "proc-macro2",
+ "rustc-hash 2.1.2",
+]
+
+[[package]]
+name = "utf8_iter"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "af3bd9d3e571c26fcce9d033b87ea5ab061b8d2ffe9b7a5675d810d68f03edf0"
+dependencies = [
+ "utf_types",
+]
+
+[[package]]
+name = "utf8parse"
+version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
+
+[[package]]
+name = "utf_types"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3a3b425286980a367278453f3b6d28cdcb134b574e5a35824a6ff5eebad50bb6"
+
+[[package]]
 name = "uuid"
 version = "1.23.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7207,6 +10116,16 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.117",
+]
+
+[[package]]
+name = "variadics_please"
+version = "2.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b53d0f7f2d0182759a549f1f313ce16b07d8f9ba93098157b5fa10ee3e61117f"
+dependencies = [
+ "quote",
+ "unsynn",
 ]
 
 [[package]]
@@ -7257,12 +10176,11 @@ dependencies = [
 
 [[package]]
 name = "wasm-bindgen"
-version = "0.2.118"
+version = "0.2.130"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0bf938a0bacb0469e83c1e148908bd7d5a6010354cf4fb73279b7447422e3a89"
+checksum = "a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c"
 dependencies = [
  "cfg-if",
- "once_cell",
  "rustversion",
  "wasm-bindgen-macro",
  "wasm-bindgen-shared",
@@ -7270,19 +10188,20 @@ dependencies = [
 
 [[package]]
 name = "wasm-bindgen-futures"
-version = "0.4.68"
+version = "0.4.80"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f371d383f2fb139252e0bfac3b81b265689bf45b6874af544ffa4c975ac1ebf8"
+checksum = "5e14e0327cb5368ad60ccb22d04a9827a693c95a926d8d125e9fa39e0baec501"
 dependencies = [
  "js-sys",
+ "tokio",
  "wasm-bindgen",
 ]
 
 [[package]]
 name = "wasm-bindgen-macro"
-version = "0.2.118"
+version = "0.2.130"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "eeff24f84126c0ec2db7a449f0c2ec963c6a49efe0698c4242929da037ca28ed"
+checksum = "6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9"
 dependencies = [
  "quote",
  "wasm-bindgen-macro-support",
@@ -7290,22 +10209,22 @@ dependencies = [
 
 [[package]]
 name = "wasm-bindgen-macro-support"
-version = "0.2.118"
+version = "0.2.130"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9d08065faf983b2b80a79fd87d8254c409281cf7de75fc4b773019824196c904"
+checksum = "2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a"
 dependencies = [
  "bumpalo",
  "proc-macro2",
  "quote",
- "syn 2.0.117",
+ "syn 3.0.3",
  "wasm-bindgen-shared",
 ]
 
 [[package]]
 name = "wasm-bindgen-shared"
-version = "0.2.118"
+version = "0.2.130"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5fd04d9e306f1907bd13c6361b5c6bfc7b3b3c095ed3f8a9246390f8dbdee129"
+checksum = "3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e"
 dependencies = [
  "unicode-ident",
 ]
@@ -7449,15 +10368,38 @@ checksum = "d8eab23fefc9e41f8e841df4a9c707e8a8c4ed26e944ef69297184de2785e3be"
 dependencies = [
  "dlib",
  "log",
+ "once_cell",
  "pkg-config",
 ]
 
 [[package]]
-name = "web-sys"
-version = "0.3.95"
+name = "weak-table"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4f2dfbb17949fa2088e5d39408c48368947b86f7834484e87b73de55bc14d97d"
+checksum = "5eba2ec791141b0bf4db542f6b038a8f9310cee33e076cb181245780b09a24ff"
 dependencies = [
+ "cfg-if",
+ "hashbrown 0.16.1",
+]
+
+[[package]]
+name = "web-sys"
+version = "0.3.107"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d7d179596ff5ec0f6de4db64d54011bde6289cc49603d3a6e4ce3f329207ab88"
+dependencies = [
+ "js-sys",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "web-task"
+version = "1.1.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1cdc136a53ccd64a1211f107ccc34404769fbcc0f165f1afa065f5d88ab93538"
+dependencies = [
+ "async-task",
+ "cfg-if",
  "js-sys",
  "wasm-bindgen",
 ]
@@ -7477,6 +10419,46 @@ name = "weezl"
 version = "0.1.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a28ac98ddc8b9274cb41bb4d9d4d5c425b6020c50c46f25559911905610b4a88"
+
+[[package]]
+name = "wesl"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fdd8f9619baa4c7bde4df0899d6f626b70ee92d6e9c18c5f74473419b5bb6fa6"
+dependencies = [
+ "annotate-snippets",
+ "anstream",
+ "derive_more 2.1.1",
+ "glob",
+ "half",
+ "itertools 0.15.0",
+ "num-traits",
+ "serde",
+ "thiserror 2.0.18",
+ "toml",
+ "wesl-core",
+ "wesl-macros",
+ "wgsl-parse",
+ "wgsl-types",
+]
+
+[[package]]
+name = "wesl-core"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "84dd3e600497eda0b47afcd21bd84c8953a9dfce7e93ed27a38ba97ac0747e03"
+
+[[package]]
+name = "wesl-macros"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ac8767ec26e75262a8e581d5f188b1f63a288baaf885bb33c9f4f73a693e06fc"
+dependencies = [
+ "itertools 0.15.0",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.3",
+]
 
 [[package]]
 name = "wgpu"
@@ -7513,7 +10495,7 @@ dependencies = [
  "arrayvec",
  "bitflags 2.11.1",
  "cfg-if",
- "cfg_aliases 0.2.1",
+ "cfg_aliases 0.2.2",
  "document-features",
  "hashbrown 0.16.1",
  "js-sys",
@@ -7529,6 +10511,33 @@ dependencies = [
  "wgpu-core 27.0.3",
  "wgpu-hal 27.0.4",
  "wgpu-types 27.0.1",
+]
+
+[[package]]
+name = "wgpu"
+version = "30.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "527ccdf43dd5b2e8676eed9984ce00e2bbb0a1b85b70c1969dcb6cd2eb55ab9e"
+dependencies = [
+ "arrayvec",
+ "bitflags 2.11.1",
+ "bytemuck",
+ "cfg-if",
+ "cfg_aliases 0.2.2",
+ "document-features",
+ "hashbrown 0.17.0",
+ "js-sys",
+ "log",
+ "portable-atomic",
+ "profiling",
+ "raw-window-handle",
+ "smallvec",
+ "static_assertions",
+ "wasm-bindgen",
+ "web-sys",
+ "wgpu-core 30.0.1",
+ "wgpu-hal 30.0.1",
+ "wgpu-types 30.0.1",
 ]
 
 [[package]]
@@ -7569,7 +10578,7 @@ dependencies = [
  "bit-vec 0.8.0",
  "bitflags 2.11.1",
  "bytemuck",
- "cfg_aliases 0.2.1",
+ "cfg_aliases 0.2.2",
  "document-features",
  "hashbrown 0.16.1",
  "indexmap",
@@ -7583,11 +10592,45 @@ dependencies = [
  "rustc-hash 1.1.0",
  "smallvec",
  "thiserror 2.0.18",
- "wgpu-core-deps-apple",
- "wgpu-core-deps-wasm",
- "wgpu-core-deps-windows-linux-android",
+ "wgpu-core-deps-apple 27.0.0",
+ "wgpu-core-deps-wasm 27.0.0",
+ "wgpu-core-deps-windows-linux-android 27.0.0",
  "wgpu-hal 27.0.4",
  "wgpu-types 27.0.1",
+]
+
+[[package]]
+name = "wgpu-core"
+version = "30.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "14c018fce9b6270aa203c2fdd56f3cce996713534bd757e4ea58c8560b121f14"
+dependencies = [
+ "arrayvec",
+ "bit-set 0.10.0",
+ "bit-vec 0.9.1",
+ "bitflags 2.11.1",
+ "bytemuck",
+ "cfg_aliases 0.2.2",
+ "document-features",
+ "hashbrown 0.17.0",
+ "indexmap",
+ "log",
+ "naga 30.0.1",
+ "naga-types",
+ "once_cell",
+ "parking_lot",
+ "portable-atomic",
+ "profiling",
+ "raw-window-handle",
+ "rustc-hash 1.1.0",
+ "smallvec",
+ "thiserror 2.0.18",
+ "wgpu-core-deps-apple 30.0.1",
+ "wgpu-core-deps-wasm 30.0.1",
+ "wgpu-core-deps-windows-linux-android 30.0.1",
+ "wgpu-hal 30.0.1",
+ "wgpu-naga-bridge",
+ "wgpu-types 30.0.1",
 ]
 
 [[package]]
@@ -7600,6 +10643,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "wgpu-core-deps-apple"
+version = "30.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "061f3d319a40d39d00b1ecc2c33b89fe21d4e6fe01859df3500a3a8ecccd6b68"
+dependencies = [
+ "wgpu-hal 30.0.1",
+]
+
+[[package]]
 name = "wgpu-core-deps-wasm"
 version = "27.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7609,12 +10661,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "wgpu-core-deps-wasm"
+version = "30.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d260ca2ca8adc654f513a869bf3cac0b47f5b8d3f87803d6942015f8de597aae"
+dependencies = [
+ "wgpu-hal 30.0.1",
+]
+
+[[package]]
 name = "wgpu-core-deps-windows-linux-android"
 version = "27.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "71197027d61a71748e4120f05a9242b2ad142e3c01f8c1b47707945a879a03c3"
 dependencies = [
  "wgpu-hal 27.0.4",
+]
+
+[[package]]
+name = "wgpu-core-deps-windows-linux-android"
+version = "30.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7586165fd5f6d881cb9ce4bb71f40d6caab2c0f1837e3fc1d9788a197fb6004f"
+dependencies = [
+ "wgpu-hal 30.0.1",
 ]
 
 [[package]]
@@ -7676,7 +10746,7 @@ dependencies = [
  "block",
  "bytemuck",
  "cfg-if",
- "cfg_aliases 0.2.1",
+ "cfg_aliases 0.2.2",
  "core-graphics-types 0.2.0",
  "glow 0.16.0",
  "glutin_wgl_sys 0.6.1",
@@ -7712,6 +10782,72 @@ dependencies = [
 ]
 
 [[package]]
+name = "wgpu-hal"
+version = "30.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b6b7fb58561a792bc237628ba0792e332de418fefe145f13b5ed8201e6d52f58"
+dependencies = [
+ "android_system_properties",
+ "arrayvec",
+ "ash 0.38.0+1.3.281",
+ "bit-set 0.10.0",
+ "bitflags 2.11.1",
+ "block2 0.6.2",
+ "bytemuck",
+ "cfg-if",
+ "cfg_aliases 0.2.2",
+ "glow 0.17.0",
+ "glutin_wgl_sys 0.6.1",
+ "gpu-allocator 0.28.0",
+ "hashbrown 0.17.0",
+ "js-sys",
+ "khronos-egl",
+ "libc",
+ "libloading 0.8.9",
+ "log",
+ "naga 30.0.1",
+ "naga-types",
+ "ndk-sys 0.6.0+11769913",
+ "objc2 0.6.4",
+ "objc2-core-foundation",
+ "objc2-core-graphics",
+ "objc2-foundation 0.3.2",
+ "objc2-metal 0.3.2",
+ "objc2-quartz-core 0.3.2",
+ "once_cell",
+ "ordered-float",
+ "parking_lot",
+ "portable-atomic",
+ "portable-atomic-util",
+ "profiling",
+ "range-alloc",
+ "raw-window-handle",
+ "raw-window-metal",
+ "renderdoc-sys",
+ "smallvec",
+ "static_assertions",
+ "thiserror 2.0.18",
+ "wasm-bindgen",
+ "wayland-sys",
+ "web-sys",
+ "wgpu-naga-bridge",
+ "wgpu-types 30.0.1",
+ "windows 0.62.2",
+ "windows-core 0.62.2",
+ "windows-result 0.4.1",
+]
+
+[[package]]
+name = "wgpu-naga-bridge"
+version = "30.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d2f62e73117bb7a62bfd9c5a5841438a823f6566c6442a808ee269d2d055c081"
+dependencies = [
+ "naga 30.0.1",
+ "wgpu-types 30.0.1",
+]
+
+[[package]]
 name = "wgpu-types"
 version = "0.20.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7738,13 +10874,67 @@ dependencies = [
 ]
 
 [[package]]
+name = "wgpu-types"
+version = "30.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "99dad6f1fbdbbdb4c278a6508b059d44688f5cebddf78d005a46a31340269286"
+dependencies = [
+ "bitflags 2.11.1",
+ "bytemuck",
+ "js-sys",
+ "log",
+ "naga-types",
+ "raw-window-handle",
+ "serde",
+ "static_assertions",
+ "web-sys",
+]
+
+[[package]]
+name = "wgsl-parse"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "37cee524ba5cfabfd65d10a316b646f8a4c50f3663e7e787471f21b783261f47"
+dependencies = [
+ "annotate-snippets",
+ "derive_more 2.1.1",
+ "itertools 0.15.0",
+ "lalrpop-util",
+ "lexical",
+ "logos",
+ "thiserror 2.0.18",
+ "wgsl-types",
+]
+
+[[package]]
+name = "wgsl-types"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e119dd12e57d937397535201959ddddb5dbf26505402db5ef305ebb1ca9a7e5f"
+dependencies = [
+ "half",
+ "itertools 0.15.0",
+ "num-traits",
+]
+
+[[package]]
 name = "wide"
 version = "0.7.33"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0ce5da8ecb62bcd8ec8b7ea19f69a51275e91299be594ea5cc6ef7819e16cd03"
 dependencies = [
  "bytemuck",
- "safe_arch",
+ "safe_arch 0.7.4",
+]
+
+[[package]]
+name = "wide"
+version = "1.7.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d920ac99c3c8edce110cb8d07dbb324d6d026011dce85b1e9355b70f0adacc4f"
+dependencies = [
+ "bytemuck",
+ "safe_arch 1.2.0",
 ]
 
 [[package]]
@@ -8289,7 +11479,7 @@ dependencies = [
  "block2 0.5.1",
  "bytemuck",
  "calloop",
- "cfg_aliases 0.2.1",
+ "cfg_aliases 0.2.2",
  "concurrent-queue",
  "core-foundation 0.9.4",
  "core-graphics",
@@ -8441,6 +11631,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "wl-clipboard-rs"
+version = "0.9.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "959c7ac3b8afde864f7a7448ac16f29b2b83350b7eccbf77fb781c3999aa6848"
+dependencies = [
+ "libc",
+ "log",
+ "os_pipe",
+ "rustix 1.1.4",
+ "thiserror 2.0.18",
+ "tree_magic_mini",
+ "wayland-backend",
+ "wayland-client",
+ "wayland-protocols",
+ "wayland-protocols-wlr",
+]
+
+[[package]]
 name = "wobj"
 version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8449,6 +11657,21 @@ dependencies = [
  "ahash",
  "indexmap",
  "winnow 1.0.1",
+]
+
+[[package]]
+name = "writeable"
+version = "0.6.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
+
+[[package]]
+name = "wyz"
+version = "0.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "05f360fc0b24296329c78fda852a1e9ae82de9cf7b27dae4b7f62f118f77b9ed"
+dependencies = [
+ "tap",
 ]
 
 [[package]]
@@ -8521,6 +11744,29 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e01738255b5a16e78bbb83e7fbba0a1e7dd506905cfc53f4622d89015a03fbb5"
 
 [[package]]
+name = "yoke"
+version = "0.8.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "417ef3fcf6c300b7dbd25c85531a746931c02ad536f3cf4786ed1e88223340b3"
+dependencies = [
+ "stable_deref_trait",
+ "yoke-derive",
+ "zerofrom",
+]
+
+[[package]]
+name = "yoke-derive"
+version = "0.8.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ec8ebde2db3681e8c9980cc27822030e68752690ddfa9473e739aeb4dbde6d71"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.3",
+ "synstructure",
+]
+
+[[package]]
 name = "zeno"
 version = "0.3.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8544,6 +11790,62 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.117",
+]
+
+[[package]]
+name = "zerofrom"
+version = "0.1.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0ec05a11813ea801ff6d75110ad09cd0824ddba17dfe17128ea0d5f68e6c5272"
+dependencies = [
+ "zerofrom-derive",
+]
+
+[[package]]
+name = "zerofrom-derive"
+version = "0.1.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f75b4683f6c7f45248d4d64056a24298c6281e0993356d7d1b4a1a962ef10d4a"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.3",
+ "synstructure",
+]
+
+[[package]]
+name = "zerotrie"
+version = "0.2.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4ea269c3bd32f0a32c321907a2ae912ba6f4649bb0fc764a15627e99a7095a3f"
+dependencies = [
+ "displaydoc",
+ "yoke",
+ "zerofrom",
+ "zerovec",
+]
+
+[[package]]
+name = "zerovec"
+version = "0.11.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f58a2799cfe9a1670c7ea8edbd52ef8edb93cb37a7f83bf31ba9e35d9dae6a40"
+dependencies = [
+ "serde",
+ "yoke",
+ "zerofrom",
+ "zerovec-derive",
+]
+
+[[package]]
+name = "zerovec-derive"
+version = "0.11.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c3743ddbf47738d929cd1ae2e199d40d0162979dfe31aef8ae646d2bf00bf97a"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.3",
 ]
 
 [[package]]

@@ -154,7 +154,7 @@ pub fn handle_spawn_enemy(world: &mut World) {
 
     // 1. Drain events into owned data
     let events: Vec<SpawnEnemyEvent> = {
-        let (mut ev, ..) = state.get_mut(world);
+        let (mut ev, ..) = state.get_mut(world).unwrap();
         ev.read().cloned().collect()
     };
 
@@ -168,7 +168,7 @@ pub fn handle_spawn_enemy(world: &mut World) {
         // 2. Read all query data into owned values (no world borrow held after block)
         let (player_translation, level_bounds, dummy_candidates) = {
             let (_, level_selection, levels, projects, project_assets, enemies, players) =
-                state.get(world);
+                state.get(world).unwrap();
 
             let player_translation = match players.iter().next() {
                 Some((_, t)) => t.translation,

@@ -5,15 +5,15 @@ edition = "2021"
 license = "MIT OR Apache-2.0"
 
 [dependencies]
-bevy = { version = "0.18" }
-bevy_rapier2d = "0.34"
-bevy_ecs_ldtk = { version = "0.14", features = [
+bevy = { version = "0.20" }
+bevy_rapier2d = "0.37"
+bevy_ecs_ldtk = { version = "0.16", features = [
     "default",
     "derive",
     "atlas",
     "render",
 ] }
-rand = "0.10.2"
+rand = "0.10"
 
 lom_assets = { path = "../assets" }
 lom_game = { path = "../game" }

@@ -58,16 +58,16 @@ pub struct SpeargunArrowTrailBundle {
 // Resources
 // ---------
 
-#[derive(Resource, Default, Clone, Component)]
+#[derive(Resource, Default, Clone)]
 pub struct SpeargunTimer(pub Timer);
 
-#[derive(Resource, Default, Clone, Component)]
+#[derive(Resource, Default, Clone)]
 pub struct SpeargunTrailSpawnTimer(pub Timer);
 
-#[derive(Resource, Default, Clone, Component)]
+#[derive(Resource, Default, Clone)]
 pub struct SpeargunArrowDespawnTimer(pub Timer);
 
-#[derive(Resource, Default, Clone, Component)]
+#[derive(Resource, Default, Clone)]
 pub struct SpeargunArrowTrailDespawnTimer(pub Timer);
 
 // -------

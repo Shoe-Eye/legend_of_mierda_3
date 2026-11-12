@@ -104,7 +104,7 @@ pub fn event_spawn_item(world: &mut World) {
 
     // 1. Drain events into owned data
     let events: Vec<SpawnItemEvent> = {
-        let (mut ev, ..) = state.get_mut(world);
+        let (mut ev, ..) = state.get_mut(world).unwrap();
         ev.read().cloned().collect()
     };
 
@@ -118,7 +118,7 @@ pub fn event_spawn_item(world: &mut World) {
         // 2. Read all query data into owned values, drop borrow completely
         let (player_translation, level_bounds, dummy_candidates) = {
             let (_, level_selection, levels, projects, project_assets, q_items, players) =
-                state.get(world);
+                state.get(world).unwrap();
 
             let player_translation = match players.iter().next() {
                 Some((_, t)) => t.translation,

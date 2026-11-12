@@ -2,7 +2,7 @@ use std::time::Duration;
 
 use bevy::prelude::*;
 
-#[derive(States, Default, Clone, Eq, PartialEq, Debug, Hash)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, Default, States)]
 pub enum GameMode {
     #[default]
     Loading,

@@ -5,15 +5,15 @@ edition = "2021"
 license = "MIT OR Apache-2.0"
 
 [dependencies]
-bevy = { version = "0.18" }
-bevy_color = "0.18"
-bevy_defer = "0.17.0"
-bevy_ecs = "0.18"
-bevy_ecs_ldtk = { version = "0.14", features = [ "default", "derive", "atlas", "render", ] }
-bevy_kira_audio = "0.25"
-bevy_rapier2d = "0.34"
-bevy_tweening = "0.15"
-bevy_obj = "0.18"
+bevy = { version = "0.20" }
+bevy_color = "0.20"
+bevy_defer = { git = "https://github.com/mintlu8/bevy_defer.git", rev = "07adf9d" }
+bevy_ecs = "0.20"
+bevy_ecs_ldtk = { version = "0.16", features = [ "default", "derive", "atlas", "render", ] }
+bevy_kira_audio = "0.27"
+bevy_rapier2d = "0.37"
+bevy_tweening = "0.17"
+bevy_obj = "0.20"
 lom_assets = { path = "../assets" }
 lom_game = { path = "../game" }
 lom_ldtk = { path = "../ldtk" }

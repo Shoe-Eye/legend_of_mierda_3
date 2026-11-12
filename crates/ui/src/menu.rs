@@ -1,4 +1,5 @@
 use bevy::prelude::*;
+use bevy::ui_widgets::Button;
 use lom_assets::loading::CutsceneAssets;
 use lom_assets::loading::FontAssets;
 use lom_game::GameMode;
@@ -106,8 +107,8 @@ fn setup_menu(
                         Text::new("START"),
                         StartGameButton,
                         TextFont {
-                            font: font_assets.pixeloid_mono.clone(),
-                            font_size: 100.0,
+                            font: font_assets.pixeloid_mono.clone().into(),
+                            font_size: FontSize::Px(100.0),
                             ..default()
                         },
                         TextColor(Color::WHITE),

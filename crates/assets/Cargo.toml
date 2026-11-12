@@ -5,9 +5,9 @@ edition = "2021"
 license = "MIT OR Apache-2.0"
 
 [dependencies]
-bevy = "0.18"
-bevy_asset_loader = "0.26"
-bevy_kira_audio = "0.25"
+bevy = "0.20"
+bevy_asset_loader = "0.28"
+bevy_kira_audio = "0.27"
 
 lom_game = { path = "../game" }
 

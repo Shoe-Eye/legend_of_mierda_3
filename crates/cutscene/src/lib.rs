@@ -118,8 +118,8 @@ fn setup_cutscene(
                     parent.spawn((
                         Text::new("cutscene dialog text"),
                         TextFont {
-                            font: font_assets.pixeloid_mono.clone(),
-                            font_size: 30.0,
+                            font: font_assets.pixeloid_mono.clone().into(),
+                            font_size: FontSize::Px(30.0),
                             ..default()
                         },
                         TextColor(Color::WHITE),
@@ -148,8 +148,8 @@ fn setup_cutscene(
             parent.spawn((
                 Text::new("   PRISON CPS 17\nMEXICO, BUENAVISTA"),
                 TextFont {
-                    font: font_assets.pixeloid_mono.clone(),
-                    font_size: 40.0,
+                    font: font_assets.pixeloid_mono.clone().into(),
+                    font_size: FontSize::Px(40.0),
                     ..default()
                 },
                 TextColor(Color::WHITE),

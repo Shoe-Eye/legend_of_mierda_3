@@ -132,8 +132,8 @@ pub fn handle_start_dialogue(
                 parent.spawn((
                     Text::new(event.speaker.clone()),
                     TextFont {
-                        font: font_assets.pixeloid_mono.clone(),
-                        font_size: 14.0,
+                        font: font_assets.pixeloid_mono.clone().into(),
+                        font_size: FontSize::Px(14.0),
                         ..default()
                     },
                     TextColor(SPEAKER_COLOR),
@@ -143,8 +143,8 @@ pub fn handle_start_dialogue(
                     .spawn((
                         Text::default(),
                         TextFont {
-                            font: font_assets.pixeloid_mono.clone(),
-                            font_size: TEXT_FONT_SIZE,
+                            font: font_assets.pixeloid_mono.clone().into(),
+                            font_size: FontSize::Px(TEXT_FONT_SIZE),
                             ..default()
                         },
                         TextColor(TEXT_COLOR),
@@ -159,8 +159,8 @@ pub fn handle_start_dialogue(
                         text.spawn((
                             TextSpan::default(),
                             TextFont {
-                                font: font_assets.pixeloid_mono.clone(),
-                                font_size: TEXT_FONT_SIZE,
+                                font: font_assets.pixeloid_mono.clone().into(),
+                                font_size: FontSize::Px(TEXT_FONT_SIZE),
                                 ..default()
                             },
                             TextColor(TEXT_COLOR),
@@ -169,8 +169,8 @@ pub fn handle_start_dialogue(
                         text.spawn((
                             TextSpan::default(),
                             TextFont {
-                                font: font_assets.pixeloid_mono.clone(),
-                                font_size: TEXT_FONT_SIZE,
+                                font: font_assets.pixeloid_mono.clone().into(),
+                                font_size: FontSize::Px(TEXT_FONT_SIZE),
                                 ..default()
                             },
                             TextColor(Color::NONE),
