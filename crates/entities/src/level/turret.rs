@@ -14,6 +14,9 @@ use crate::weapons::speargun::{Speargun, SpeargunShootEvent, SpeargunTimer};
 pub const TURRET_SIZE_X: u32 = 4;
 pub const TURRET_SIZE_Y: u32 = 4;
 
+const TURRET_MODEL_BASE_SIZE: f32 = 2.873;
+const TURRET_MODEL_TILT: f32 = FRAC_PI_4;
+
 #[derive(Component)]
 pub struct Turret {
     pub x: u32,
@@ -98,10 +101,10 @@ pub fn handle_build_turret(
                             Name::new("turret tile"),
                             Transform::IDENTITY,
                             Speargun,
-                            // SpeargunTimer(Timer::new(
-                            //     Duration::from_secs_f32(1.0),
-                            //     TimerMode::Repeating,
-                            // )),
+                            SpeargunTimer(Timer::new(
+                                Duration::from_secs_f32(1.0),
+                                TimerMode::Repeating,
+                            )),
                         ));
 
                         let entity = ec.id();
@@ -127,24 +130,38 @@ pub fn handle_build_turret(
                     },
                 );
 
-                println!("x, y, {}, {}", message.x, message.y);
+                let turret_entity = turret_entity.unwrap();
 
-                commands.spawn((
-                    Name::new("Turret 3d Model"),
-                    Mesh3d(asset_server.load("models/turrets/simple.obj")),
-                    MeshMaterial3d(materials.add(StandardMaterial { ..default() })),
-                    TurretModel {
-                        game_entity: turret_entity.unwrap(),
-                        angle: 0.0,
-                    },
-                    // Transform::from_xyz(
-                    //     (message.x as f32) * 0.75 - 16.5,
-                    //     (message.y as f32) * 0.75 - 10.5,
-                    //     0.0,
-                    // )
-                    Transform::from_translation(Vec3::ZERO)
-                        .with_rotation(Quat::from_rotation_x(FRAC_PI_4)),
-                ));
+                let grid_size = ground.grid_size as f32;
+                let footprint_center = Vec3::new(
+                    (message.x as f32 + (TURRET_SIZE_X as f32 - 1.0) / 2.0) * grid_size,
+                    (message.y as f32 + (TURRET_SIZE_Y as f32 - 1.0) / 2.0) * grid_size,
+                    0.0,
+                );
+                let model_scale = TURRET_SIZE_X as f32 * grid_size / TURRET_MODEL_BASE_SIZE;
+
+                commands
+                    .spawn((
+                        Name::new("Turret 3d Model"),
+                        ChildOf(turret_entity),
+                        TurretModel {
+                            game_entity: turret_entity,
+                            angle: 0.0,
+                        },
+                        Transform {
+                            translation: footprint_center,
+                            rotation: Quat::from_rotation_x(TURRET_MODEL_TILT),
+                            scale: Vec3::splat(model_scale),
+                        },
+                        Visibility::default(),
+                    ))
+                    .with_children(|parent| {
+                        parent.spawn((
+                            Name::new("Turret 3d Mesh"),
+                            Mesh3d(asset_server.load("models/turrets/simple.obj")),
+                            MeshMaterial3d(materials.add(StandardMaterial { ..default() })),
+                        ));
+                    });
 
                 break;
             }

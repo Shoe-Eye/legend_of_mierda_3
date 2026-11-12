@@ -107,9 +107,27 @@ impl Plugin for LegendOfMierda3Plugin {
                 .run_if(in_state(GameMode::GamePlay)),
         )
         .add_systems(Startup, setup_cameras)
+        // Runs after the 2d camera has been moved onto the player, so the 3d camera
+        // picks up that position in the same frame. Bevy recomputes projection areas,
+        // global transforms and frusta later, in `PostUpdate`.
+        .add_systems(
+            Update,
+            sync_3d_camera_to_2d.after(ldtk::camera_fit_inside_current_level),
+        )
         .add_message::<LevelChangeEvent>();
     }
 }
+
+/// How far in front of the map the 3d overlay camera sits, and its depth range.
+///
+/// 3d models share the 2d map's coordinate space (1 world unit == 1 pixel, see
+/// [`sync_3d_camera_to_2d`]), so these are pixel distances: the camera sits 500px in
+/// front of the map plane and the clip range leaves 2000px of slack either side, which
+/// is far more than any model's height. The near plane is negative so that a model
+/// poking out in front of the camera is still drawn rather than clipped.
+const CAMERA_3D_Z: f32 = 500.0;
+const CAMERA_3D_NEAR: f32 = -2000.0;
+const CAMERA_3D_FAR: f32 = 2000.0;
 
 fn setup_cameras(mut commands: Commands) {
     commands.spawn((
@@ -124,15 +142,18 @@ fn setup_cameras(mut commands: Commands) {
     commands.spawn((
         Name::new("Camera 3d"),
         Camera3d::default(),
-        Transform::from_xyz(0.0, 0.0, 30.0).looking_at(Vec3::ZERO, Vec3::Y),
+        Transform::from_xyz(0.0, 0.0, CAMERA_3D_Z),
         Camera {
             order: 2,
             ..default()
         },
         Projection::from(OrthographicProjection {
-            scaling_mode: ScalingMode::FixedVertical {
-                viewport_height: 30.0,
-            },
+            // Matches the 2d camera: one world unit per window pixel. `sync_3d_camera_to_2d`
+            // keeps this in step with the 2d camera every frame, so these are just sane
+            // values for the first frame.
+            scaling_mode: ScalingMode::WindowSize,
+            near: CAMERA_3D_NEAR,
+            far: CAMERA_3D_FAR,
             ..OrthographicProjection::default_3d()
         }),
     ));
@@ -142,4 +163,36 @@ fn setup_cameras(mut commands: Commands) {
         brightness: 500.0,
         ..default()
     });
+}
+
+fn sync_3d_camera_to_2d(
+    camera_2d: Query<(&Transform, &Projection), (With<Camera2d>, Without<Camera3d>)>,
+    mut camera_3d: Query<(&mut Transform, &mut Projection), (With<Camera3d>, Without<Camera2d>)>,
+) {
+    let Ok((transform_2d, projection_2d)) = camera_2d.single() else {
+        return;
+    };
+    let Projection::Orthographic(ortho_2d) = projection_2d else {
+        return;
+    };
+
+    let zoom = ortho_2d.scale * transform_2d.scale.y;
+
+    for (mut transform_3d, mut projection_3d) in &mut camera_3d {
+        let Projection::Orthographic(ortho_3d) = &mut *projection_3d else {
+            continue;
+        };
+
+        ortho_3d.scaling_mode = ortho_2d.scaling_mode;
+        ortho_3d.viewport_origin = ortho_2d.viewport_origin;
+        ortho_3d.scale = zoom;
+        ortho_3d.near = CAMERA_3D_NEAR;
+        ortho_3d.far = CAMERA_3D_FAR;
+
+        transform_3d.translation.x = transform_2d.translation.x;
+        transform_3d.translation.y = transform_2d.translation.y;
+        transform_3d.translation.z = CAMERA_3D_Z;
+        transform_3d.rotation = transform_2d.rotation;
+        transform_3d.scale = Vec3::ONE;
+    }
 }
