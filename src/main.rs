@@ -52,10 +52,6 @@ fn main() {
                 ..default()
             }),
     )
-    .add_plugins(AsyncPlugin::default_settings())
-    .add_plugins(AudioPlugin)
-    .add_plugins(LdtkPlugin)
-    .add_plugins(ObjPlugin)
     .insert_resource(LdtkSettings {
         level_spawn_behavior: LevelSpawnBehavior::UseWorldTranslation {
             load_level_neighbors: true,
@@ -63,8 +59,17 @@ fn main() {
         set_clear_color: SetClearColor::FromLevelBackground,
         ..Default::default()
     })
-    .add_plugins((TweeningPlugin))
-    .add_plugins(RapierPhysicsPlugin::<NoUserData>::pixels_per_meter(100.0))
+    .add_plugins((
+        EguiPlugin::default(),
+        AsyncPlugin::default_settings(),
+        AudioPlugin,
+        LdtkPlugin,
+        ObjPlugin,
+        TweeningPlugin,
+        RapierPhysicsPlugin::<NoUserData>::pixels_per_meter(100.0),
+        WorldInspectorPlugin::default().run_if(input_toggle_active(false, KeyCode::Escape)),
+    ))
+    .insert_resource(LevelSelection::iid(LEVEL_1_IID))
     .add_plugins((
         GameWorldPlugin,
         LoadingPlugin,
@@ -75,13 +80,8 @@ fn main() {
         GameOverPlugin,
         SplashscreenPlugin,
         DialoguePlugin,
-    ))
-    .add_plugins(InternalAudioPlugin)
-    .add_plugins(EguiPlugin::default())
-    .add_plugins(
-        WorldInspectorPlugin::default().run_if(input_toggle_active(false, KeyCode::Escape)),
-    )
-    .insert_resource(LevelSelection::iid(LEVEL_1_IID));
+        InternalAudioPlugin,
+    ));
 
     app.run();
 }
@@ -113,7 +113,7 @@ impl Plugin for LegendOfMierda3Plugin {
 
 fn setup_cameras(mut commands: Commands) {
     commands.spawn((
-        Name::new("Camera"),
+        Name::new("Camera 2d"),
         Camera2d,
         Camera {
             order: 1,
@@ -122,6 +122,7 @@ fn setup_cameras(mut commands: Commands) {
         Transform::from_scale(Vec3::ONE * 0.5),
     ));
     commands.spawn((
+        Name::new("Camera 3d"),
         Camera3d::default(),
         Transform::from_xyz(0.0, 0.0, 30.0).looking_at(Vec3::ZERO, Vec3::Y),
         Camera {

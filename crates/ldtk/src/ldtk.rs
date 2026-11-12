@@ -137,6 +137,8 @@ pub fn camera_fit_inside_current_level(
         if level_selection.is_match(&LevelIndices::default(), level) {
             camera_transform.translation.x = player_translation.x;
             camera_transform.translation.y = player_translation.y;
+
+            // println!("here");
         }
     }
 

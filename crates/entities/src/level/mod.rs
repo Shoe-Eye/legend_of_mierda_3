@@ -80,8 +80,6 @@ impl Plugin for LevelPlugin {
                 foundation::handle_build_foundation,
                 trail::handle_build_trail,
                 ground::handle_build_ground,
-                turret::handle_build_turret,
-                turret::handle_turret_rotation,
                 plant::handle_plant_vegetation,
                 plant::handle_plant_growth,
                 plant::handle_plant_harvest,

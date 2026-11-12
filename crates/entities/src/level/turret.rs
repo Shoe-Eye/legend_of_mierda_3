@@ -77,7 +77,9 @@ pub fn handle_build_turret(
                 }
             }
 
-            if turret_does_not_exist && n_foundation_tiles == TURRET_SIZE_X * TURRET_SIZE_Y {
+            if turret_does_not_exist
+            /* && n_foundation_tiles == TURRET_SIZE_X * TURRET_SIZE_Y */
+            {
                 let mut turret_entity: Option<Entity> = None;
 
                 commands.entity(ground_entity).with_children(
@@ -96,10 +98,10 @@ pub fn handle_build_turret(
                             Name::new("turret tile"),
                             Transform::IDENTITY,
                             Speargun,
-                            SpeargunTimer(Timer::new(
-                                Duration::from_secs_f32(1.0),
-                                TimerMode::Repeating,
-                            )),
+                            // SpeargunTimer(Timer::new(
+                            //     Duration::from_secs_f32(1.0),
+                            //     TimerMode::Repeating,
+                            // )),
                         ));
 
                         let entity = ec.id();
@@ -125,19 +127,23 @@ pub fn handle_build_turret(
                     },
                 );
 
+                println!("x, y, {}, {}", message.x, message.y);
+
                 commands.spawn((
+                    Name::new("Turret 3d Model"),
                     Mesh3d(asset_server.load("models/turrets/simple.obj")),
                     MeshMaterial3d(materials.add(StandardMaterial { ..default() })),
                     TurretModel {
                         game_entity: turret_entity.unwrap(),
                         angle: 0.0,
                     },
-                    Transform::from_xyz(
-                        (message.x as f32) * 0.75 - 16.5,
-                        (message.y as f32) * 0.75 - 10.5,
-                        0.0,
-                    )
-                    .with_rotation(Quat::from_rotation_x(FRAC_PI_4)),
+                    // Transform::from_xyz(
+                    //     (message.x as f32) * 0.75 - 16.5,
+                    //     (message.y as f32) * 0.75 - 10.5,
+                    //     0.0,
+                    // )
+                    Transform::from_translation(Vec3::ZERO)
+                        .with_rotation(Quat::from_rotation_x(FRAC_PI_4)),
                 ));
 
                 break;
