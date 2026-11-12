@@ -5,17 +5,15 @@ edition = "2024"
 license = "MIT OR Apache-2.0"
 
 [dependencies]
-bevy = { version = "0.18", features = ["default", "default_font", "jpeg", "bevy_sprite", "free_camera"] }
-bevy-inspector-egui = "0.36.0"
-bevy-scene-hook = { git = "https://github.com/stillonearth/bevy-scene-hook.git", rev ="663cab4" }
-bevy_asset_loader = "0.26"
-bevy_defer = "0.17.0"
-bevy_ecs_ldtk = { version = "0.14"}
-bevy_kira_audio = "0.25"
-bevy_obj = "0.18"
-bevy_particle_systems = "0.13.0"
-bevy_rapier2d = { version = "0.34", features = [ "simd-stable", "debug-render-2d" ] }
-bevy_tweening = "0.15"
+bevy = { version = "0.20", features = ["default", "default_font", "jpeg", "bevy_sprite", "free_camera"] }
+bevy-inspector-egui = "0.38"
+# bevy-scene-hook = { git = "https://github.com/stillonearth/bevy-scene-hook.git", rev ="663cab4" }
+bevy_defer = "0.19"
+bevy_ecs_ldtk = { version = "0.16"}
+bevy_kira_audio = "0.27"
+bevy_obj = "0.20"
+bevy_rapier2d = { version = "0.37", features = ["debug-render-2d" ] }
+bevy_tweening = "0.17"
 lom_assets = { path = "crates/assets" }
 lom_audio = { path = "crates/audio" }
 lom_cutscene = { path = "crates/cutscene" }

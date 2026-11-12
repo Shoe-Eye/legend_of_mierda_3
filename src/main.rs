@@ -11,7 +11,6 @@ use bevy_inspector_egui::quick::WorldInspectorPlugin;
 use bevy_kira_audio::prelude::*;
 use bevy_obj::ObjPlugin;
 use bevy_rapier2d::prelude::*;
-use bevy_scene_hook::HookPlugin;
 use bevy_tweening::TweeningPlugin;
 
 use lom_assets::loading::LoadingPlugin;
@@ -64,7 +63,7 @@ fn main() {
         set_clear_color: SetClearColor::FromLevelBackground,
         ..Default::default()
     })
-    .add_plugins((HookPlugin, TweeningPlugin))
+    .add_plugins((TweeningPlugin))
     .add_plugins(RapierPhysicsPlugin::<NoUserData>::pixels_per_meter(100.0))
     .add_plugins((
         GameWorldPlugin,
