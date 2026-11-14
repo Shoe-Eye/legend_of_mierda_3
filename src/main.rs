@@ -1,6 +1,5 @@
 #![allow(clippy::too_many_arguments, clippy::type_complexity)]
 
-use bevy::camera::ScalingMode;
 use bevy::color::palettes::css::RED;
 use bevy::window::*;
 use bevy::{input::common_conditions::input_toggle_active, prelude::*};
