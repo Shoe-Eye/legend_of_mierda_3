@@ -48,7 +48,7 @@ pub fn handle_build_foundation(
                             Transform::from_translation(Vec3::new(
                                 (message.x * ground.grid_size) as f32,
                                 (message.y * ground.grid_size) as f32,
-                                0.51,
+                                0.52,
                             )),
                             Name::new("foundation tile"),
                             Foundation {

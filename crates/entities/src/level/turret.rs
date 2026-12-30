@@ -80,9 +80,7 @@ pub fn handle_build_turret(
                 }
             }
 
-            if turret_does_not_exist
-            /* && n_foundation_tiles == TURRET_SIZE_X * TURRET_SIZE_Y */
-            {
+            if turret_does_not_exist && n_foundation_tiles == TURRET_SIZE_X * TURRET_SIZE_Y {
                 let mut turret_entity: Option<Entity> = None;
 
                 commands.entity(ground_entity).with_children(
