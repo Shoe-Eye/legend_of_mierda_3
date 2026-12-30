@@ -217,7 +217,104 @@ fn spawn_layout(mut commands: Commands, asset_server: Res<AssetServer>) {
                                         TextColor::WHITE,
                                     ));
 
-                                    builder.spawn((Node::default(), BackgroundColor(PINK.into())));
+                                    builder
+                                        .spawn((Node {
+                                            // Use the CSS Grid algorithm for laying out this node
+                                            display: Display::Grid,
+                                            // Make node fill the entirety of its parent (in this case the window)
+                                            width: percent(100),
+                                            height: percent(100),
+                                            // Set the grid to have 2 columns with sizes [min-content, minmax(0, 1fr)]
+                                            //   - The first column will size to the size of its contents
+                                            //   - The second column will take up the remaining available space
+                                            grid_template_columns: vec![
+                                                GridTrack::min_content(),
+                                                GridTrack::flex(1.0),
+                                            ],
+                                            // Set the grid to have 3 rows with sizes [auto, minmax(0, 1fr), 20px]
+                                            //  - The first row will size to the size of its contents
+                                            //  - The second row take up remaining available space (after rows 1 and 3 have both been sized)
+                                            //  - The third row will be exactly 20px high
+                                            grid_template_rows: vec![
+                                                GridTrack::auto(),
+                                                GridTrack::flex(1.0),
+                                                GridTrack::px(20.),
+                                            ],
+                                            ..default()
+                                        },))
+                                        .with_children(|builder| {
+                                            // Header
+                                            builder.spawn(Node {
+                                                display: Display::Grid,
+                                                // Make this node span two grid columns so that it takes up the entire top tow
+                                                grid_column: GridPlacement::span(1),
+                                                padding: UiRect::all(px(6)),
+                                                ..default()
+                                            });
+
+                                            // Main content grid (auto placed in row 2, column 1)
+                                            builder
+                                                .spawn((
+                                                    Node {
+                                                        height: px(80),
+                                                        width: px(300),
+                                                        // Use grid layout for this node
+                                                        display: Display::Grid,
+                                                        // Set the grid to have 12 columns all with sizes minmax(0, 1fr)
+                                                        // This creates 12 exactly evenly sized columns
+                                                        grid_template_columns:
+                                                            RepeatedGridTrack::flex(12, 1.0),
+                                                        // Set the grid to have 3 rows all with sizes minmax(0, 1fr)
+                                                        // This creates 3 exactly evenly sized rows
+                                                        grid_template_rows: RepeatedGridTrack::flex(
+                                                            3, 1.0,
+                                                        ),
+                                                        // Set a 12px gap/gutter between rows and columns
+                                                        row_gap: px(3),
+                                                        column_gap: px(3),
+                                                        ..default()
+                                                    },
+                                                    Name::new("items"),
+                                                ))
+                                                .with_children(|builder| {
+                                                    item_rect(builder, ORANGE);
+                                                    item_rect(builder, BISQUE);
+                                                    item_rect(builder, BLUE);
+                                                    item_rect(builder, CRIMSON);
+                                                    item_rect(builder, AQUA);
+                                                    item_rect(builder, ORANGE_RED);
+                                                    item_rect(builder, DARK_GREEN);
+                                                    item_rect(builder, FUCHSIA);
+                                                    item_rect(builder, TEAL);
+                                                    item_rect(builder, ALICE_BLUE);
+                                                    item_rect(builder, CRIMSON);
+                                                    item_rect(builder, ANTIQUE_WHITE);
+                                                    item_rect(builder, YELLOW);
+                                                    item_rect(builder, DEEP_PINK);
+                                                    item_rect(builder, YELLOW_GREEN);
+                                                    item_rect(builder, SALMON);
+                                                    item_rect(builder, SALMON);
+                                                    item_rect(builder, ORANGE);
+                                                    item_rect(builder, BISQUE);
+                                                    item_rect(builder, BLUE);
+                                                    item_rect(builder, CRIMSON);
+                                                    item_rect(builder, AQUA);
+                                                    item_rect(builder, ORANGE_RED);
+                                                    item_rect(builder, DARK_GREEN);
+                                                    item_rect(builder, FUCHSIA);
+                                                    item_rect(builder, TEAL);
+                                                    item_rect(builder, ALICE_BLUE);
+                                                    item_rect(builder, CRIMSON);
+                                                    item_rect(builder, ANTIQUE_WHITE);
+                                                    item_rect(builder, YELLOW);
+                                                    item_rect(builder, DEEP_PINK);
+                                                    item_rect(builder, YELLOW_GREEN);
+                                                    item_rect(builder, SALMON);
+                                                    item_rect(builder, SALMON);
+                                                    item_rect(builder, DEEP_PINK);
+                                                    item_rect(builder, YELLOW_GREEN);
+                                                });
+                                        });
                                 });
                         });
                 });
@@ -230,6 +327,21 @@ fn spawn_nested_text_bundle(builder: &mut ChildSpawnerCommands, font: Handle<Fon
         TextFont::from(font.clone()),
         TextColor::WHITE,
     ));
+}
+
+fn item_rect(builder: &mut ChildSpawnerCommands, color: Srgba) {
+    builder
+        .spawn((
+            Node {
+                display: Display::Grid,
+                padding: UiRect::all(px(3)),
+                ..default()
+            },
+            BackgroundColor(BLACK.into()),
+        ))
+        .with_children(|builder| {
+            builder.spawn((Node::default(), BackgroundColor(color.into())));
+        });
 }
 
 fn scroll_area_demo() -> impl Bundle {
